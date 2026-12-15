@@ -1,0 +1,179 @@
+# SPDX-License-Identifier: Apache-2.0
+# tt-model-manager container manifest (schema 5.1): Cosmos-H-Dreams (NVIDIA, a 2B action-conditioned surgical world
+# model) on one Tenstorrent Blackhole p150, served by its own FastAPI app (kind tt-dit-server).
+#   python -c "from tt_kernel.container_manifest import load_container_manifest as L; L('tt-model.yaml', check_sources=True)"
+schema: "5.1"
+
+repo: "1c99/cosmos-h-dreams-p150"
+name: "cosmos-h-dreams-p150"
+
+# A pointer, never baked into the image. The app also downloads the two decoder files the upstream runtime uses
+# (lightx2v/Autoencoders at a pinned revision, Apache-2.0: Wan2.1_VAE.pth 508 MB, lighttaew2_1.pth 45 MB) on first
+# start.
+weights:
+  repo: "nvidia/Cosmos-H-Dreams"
+  revision: "cd02fd05d56edf0470140a21420dffabef415309"
+  allow_patterns: ["checkpoints/model_ema_bf16_jhutabletop_288x512_h73.pt",
+                   "checkpoints/cr1_empty_string_text_embeddings.pt"]
+
+kind: tt-dit-server
+arch: blackhole
+
+source:
+  tt_metal: {repo: "https://github.com/tenstorrent/tt-metal.git", ref: "18b718f8cc9c9f15ecec754e28489d1dc915dd81"}
+  # The import closure of tt_cosmos_dreams in tt-metal's models/: the tt_dit Wan2.1 VAE decoder.
+  code:
+    - models/common/utility_functions.py
+    - models/tt_dit/layers/linear.py
+    - models/tt_dit/layers/lora.py
+    - models/tt_dit/layers/module.py
+    - models/tt_dit/layers/normalization.py
+    - models/tt_dit/models/__init__.py
+    - models/tt_dit/models/vae/vae_wan2_1.py
+    - models/tt_dit/parallel/config.py
+    - models/tt_dit/parallel/manager.py
+    - models/tt_dit/utils/cache.py
+    - models/tt_dit/utils/conv3d.py
+    - models/tt_dit/utils/matmul.py
+    - models/tt_dit/utils/progress.py
+    - models/tt_dit/utils/substate.py
+    - models/tt_dit/utils/tensor.py
+    - models/tt_dit/utils/walltime.py
+  extra_code:
+    - root: code
+      paths: [tt_cosmos_dreams, scripts, PYTHON.md]
+  ubuntu: "22.04"
+  python: "3.12"
+
+runtime:
+  app: "tt_cosmos_dreams.server.app:app"
+  mesh_shape_env: TT_MESH_SHAPE
+  packages:
+    - "numpy>=1.24.4,<2"
+    - huggingface_hub
+    - "diffusers==0.38.0"
+    - pillow
+    - httpx
+
+serve:
+  port: 20000
+  hardware: p150
+  mesh_device: P150
+  env:
+    TT_WEIGHTS_REVISION: "cd02fd05d56edf0470140a21420dffabef415309"
+    TT_METAL_VISIBLE_DEVICES: "0"
+    COSMOS_DREAMS_BACKEND: "tt"
+    COSMOS_DREAMS_DECODER: "lighttae"
+
+serve_profiles:
+  - name: fast
+    description: "bfloat8_b DiT block matmul weights, HiFi2 weight matmuls with fp32 accumulation; attention, norms and the RoPE matmul at HiFi4; decoders bf16"
+    env: {COSMOS_DREAMS_PROFILE: fast}
+  - name: accurate
+    description: "bf16 weights, every matmul and attention at HiFi4 with fp32 accumulation, bf16 activations; decoders bf16"
+    env: {COSMOS_DREAMS_PROFILE: accurate}
+default_profile: accurate
+
+# Run inside the finished image: no device, no weights.
+verify:
+  - "import tt_cosmos_dreams.server.app as a; assert a.app"
+  - "from tt_cosmos_dreams.server.app import parse_mesh_shape as p; assert p('1x1') == (1, 1)"
+  - "import numpy; assert int(numpy.__version__.split('.')[0]) < 2, numpy.__version__"
+  - "import numpy, torch, PIL, huggingface_hub, diffusers, fastapi, uvicorn, pydantic, httpx"
+  - "from tt_cosmos_dreams.api import CosmosHDreams; assert CosmosHDreams.DEFAULT_REVISION == 'cd02fd05d56edf0470140a21420dffabef415309'"
+  - "from tt_cosmos_dreams.tt.profiles import PROFILES; assert set(PROFILES) == {'fast', 'accurate'}"
+  - "from models.tt_dit.models.vae.vae_wan2_1 import WanDecoder"
+  - "from tt_cosmos_dreams.samples import load_reference; assert len(load_reference()['actions']) == 8"
+
+card:
+  attribution: >-
+    Derived from [nvidia/Cosmos-H-Dreams](https://huggingface.co/nvidia/Cosmos-H-Dreams) by NVIDIA, unmodified
+    weights, and NVIDIA's Cosmos-H-Dreams runtime (github.com/isaac-for-healthcare/Cosmos-H-Dreams, which vendors
+    FlashDreams). The Wan2.1 VAE and lighttae decoder weights are the files that runtime downloads from
+    [lightx2v/Autoencoders](https://huggingface.co/lightx2v/Autoencoders). See the original model card for training
+    data and evaluation.
+  description: >-
+    Cosmos-H-Dreams, a 2B-parameter action-conditioned world model of a surgical robot's endoscope view, distilled
+    for few-step causal generation from Cosmos-H-Surgical-Simulator. One RGB frame starts a rollout; each step then
+    takes the next robot actions (44 values per action, 4 actions per latent frame) and returns the next video
+    frames at 512 x 288: 9 frames on the first step (the start frame first), 12 after. Inside, a 28-block diffusion
+    transformer (Cosmos-Predict2.5-2B layout, AdaLN-LoRA, 2 x 2 patches of Wan2.1 latents) denoises 3 latent frames
+    per step in 4 flow-matching steps, attending to a cache of the first latent frame and the 8 latent frames
+    before the chunk, plus the chunk itself; a fixed
+    empty-text embedding replaces the text encoder. The frames come out of the lighttae decoder (default) or the
+    Wan2.1 VAE decoder.
+  intended_use: >-
+    Research on surgical robot learning: generating plausible endoscope video for a sequence of robot actions, for
+    example to try policies in a learned simulator. Not for patient care and not a substitute for real surgical
+    video.
+  quickstart: |
+    Start a rollout from the shipped sample frame (from NVIDIA's Cosmos-H-Dreams examples, Apache-2.0) and take one
+    step with its recorded actions:
+
+    ```bash
+    BASE=https://huggingface.co/1c99/cosmos-h-dreams-p150/resolve/main/code/tt_cosmos_dreams/samples
+    curl -sLO $BASE/episode_001866_frame0.png && curl -sLO $BASE/episode_001866.reference.json
+    python - <<'EOF'
+    import base64, json, urllib.request
+    def post(path, body):
+        req = urllib.request.Request("http://localhost:20000" + path, json.dumps(body).encode(),
+                                     {"Content-Type": "application/json"})
+        return json.load(urllib.request.urlopen(req, timeout=600))
+    img = base64.b64encode(open("episode_001866_frame0.png", "rb").read()).decode()
+    print(post("/reset", {"image": img, "seed": 1})["actions_needed"])
+    out = post("/step", {"actions": json.load(open("episode_001866.reference.json"))["actions"]})
+    for i, f in enumerate(out["frames"]):
+        open(f"frame_{i:02d}.png", "wb").write(base64.b64decode(f))
+    print(len(out["frames"]), "frames")
+    EOF
+    ```
+  usage: |
+    `POST /reset` with `{"image": <base64 PNG or JPEG>, "seed": 1}` starts a rollout (other sizes are resized to
+    512 x 288). `POST /step` with `{"actions": [[...] x n]}` advances it by one step: n is 8 on the first step and
+    12 after (each action up to 44 values, right-padded with zeros), and the response is
+    `{"model", "backend", "profile", "ar_step", "frames": [base64 PNG, ...], "actions_needed", "timing_ms": {"step": "...", "encode_png": "..."}}`.
+    One rollout at a time; a new `/reset` replaces it. `GET /health` and `GET /info` report the server state.
+    `COSMOS_DREAMS_DECODER=wan` serves the Wan2.1 VAE decoder instead of lighttae. From Python,
+    `tt_cosmos_dreams.api.CosmosHDreams.from_pretrained(backend="tt")` gives `reset(frame)` and `step(actions)`
+    (`PYTHON.md`).
+  performance: |
+    Accuracy validation in progress: the p150a outputs are being compared against fp32 reference outputs, using pass criteria fixed before measurement. Results will be published in v0.2.
+
+    ### Speed on a p150
+
+    Measured on one p150a in the WAVEFIVE test PC (AMD Ryzen 7 9700X, 64 GB DDR5, PCIe Gen5 x16, Ubuntu 24.04.5, tt-metal v0.81.0-rc1 `18b718f8`), batch 1 unless stated. Each number is read from the evidence in `packaging/evidence/p150/wavefive-r7-9700x/`; `docs/PERFORMANCE.md` has every row with its N, p90 and evidence file.
+
+    - DiT, one rollout step: 4 denoising forwards and 1 cache-writing forward (p50, N=12): 1.30 seconds (`fast`), 1.36 seconds (`accurate`)
+    - Python `CosmosHDreams.step`, lighttae, 12 frames (p50, N=12): 1.45 seconds (`fast`), 1.51 seconds (`accurate`)
+    - Frames per second, lighttae (12 warm steps): 8.3 frames/s (`fast`), 8.0 frames/s (`accurate`)
+    - Python `CosmosHDreams.step`, Wan2.1 VAE, 12 frames (p50, N=12): 1.85 seconds (`fast`), 1.91 seconds (`accurate`)
+    - Frames per second, Wan2.1 VAE (12 warm steps): 6.5 frames/s (`fast`), 6.3 frames/s (`accurate`)
+  limitations: |
+    - Research use only. Not a medical device, not for diagnosis, and not for any clinical decision.
+    - Research use only. Generated frames are not real surgical video: the model follows the actions plausibly, not physically.
+    - One start-frame resolution (512 x 288) and one robot setup, the JHU tabletop dVRK the checkpoint was trained for.
+    - Not traced: every step is dispatched op by op, so the speed above includes host dispatch time.
+    - Agreement with fp32 was measured on two 3-step rollouts from one start frame. Error growth beyond step 2 was not measured.
+    - One rollout at a time per server. The served first step and `/reset` are slower than a warm step; see [docs/PERFORMANCE.md](docs/PERFORMANCE.md).
+  licensing: |
+    - Weights: [nvidia/Cosmos-H-Dreams](https://huggingface.co/nvidia/Cosmos-H-Dreams) at commit `cd02fd05d56edf0470140a21420dffabef415309`, NVIDIA Open Model License, downloaded at serve time, not redistributed here. Decoder weights: [lightx2v/Autoencoders](https://huggingface.co/lightx2v/Autoencoders) at commit `043793f3b3a2ea8db7d0ed8b5a0e8134436d529b` (`Wan2.1_VAE.pth`, `lighttaew2_1.pth`), Apache-2.0, downloaded at serve time.
+    - Upstream code: the fp32 reference (DiT, sampler, lighttae) is written from NVIDIA's Cosmos-H-Dreams and FlashDreams code (Apache-2.0); diffusers (Apache-2.0) runs the host Wan2.1 encoder.
+    - lighttae: the TAEHV decoder architecture by madebyollin ([madebyollin/taehv](https://github.com/madebyollin/taehv), MIT); this package's version is written from FlashDreams' Apache-2.0 implementation.
+    - Port and serving code (`code/`): Apache-2.0.
+    - tt-metal: v0.81.0-rc1 (`18b718f8cc9c9f15ecec754e28489d1dc915dd81`), Apache-2.0, unmodified; the Wan2.1 decoder runs its `models/tt_dit` Wan VAE modules.
+    - Samples: `code/tt_cosmos_dreams/samples/episode_001866_frame0.png` and the 8 actions in `episode_001866.reference.json`, from the Cosmos-H-Dreams repository's examples, Apache-2.0.
+    - Media: none shipped.
+  related: |
+    - [1c99/rad-dino-p150](https://huggingface.co/1c99/rad-dino-p150): RAD-DINO chest X-ray image encoder on the p150.
+    - [1c99/medsam-p150](https://huggingface.co/1c99/medsam-p150): MedSAM box-prompted medical image segmentation on the p150.
+    - [1c99/totalsegmentator-p150](https://huggingface.co/1c99/totalsegmentator-p150): TotalSegmentator CT and MR segmentation on the p150.
+    - [1c99/medgemma-4b-p150](https://huggingface.co/1c99/medgemma-4b-p150): MedGemma 4B medical image-text model on the p150.
+    - [1c99/flexray-p150](https://huggingface.co/1c99/flexray-p150): FleXray anatomy segmentation in 2D X-ray radiographs on the p150.
+    - [1c99/h-optimus-0-p150](https://huggingface.co/1c99/h-optimus-0-p150): H-optimus-0 pathology tile encoder on the p150.
+  license:
+    id: other
+    name: NVIDIA Open Model License
+    link: https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-open-model-license/
+  pipeline_tag: "image-to-video"
+  base_model:
+    - "nvidia/Cosmos-H-Dreams"

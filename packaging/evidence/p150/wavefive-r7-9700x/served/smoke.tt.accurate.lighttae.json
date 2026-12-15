@@ -1,0 +1,19 @@
+{
+ "info": {
+  "model": "cosmos-h-dreams-p150",
+  "backend": "tt",
+  "profile": "accurate",
+  "decoder": "lighttae",
+  "revision": "cd02fd05d56edf0470140a21420dffabef415309",
+  "ar_step": null,
+  "actions_needed": 8
+ },
+ "frames": 9,
+ "thumb_psnr_db": 53.86243321803727,
+ "timing_ms": {
+  "reset": 1567.73,
+  "step": 1419.37,
+  "encode_png": 208.44
+ },
+ "result": "PASS"
+}

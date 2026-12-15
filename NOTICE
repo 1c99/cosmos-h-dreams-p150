@@ -1,0 +1,36 @@
+cosmos-h-dreams-p150
+Copyright 2026 1c99
+
+The port and serving code in this repository is licensed under the Apache License, Version 2.0 (see LICENSE).
+It is unofficial and is not affiliated with or endorsed by Tenstorrent, NVIDIA or Hugging Face.
+
+Research use only. Not a medical device. Not for diagnosis or treatment. Generated frames are not real surgical
+video.
+
+Model weights (not included in this repository)
+  nvidia/Cosmos-H-Dreams, commit cd02fd05d56edf0470140a21420dffabef415309
+  (checkpoints/model_ema_bf16_jhutabletop_288x512_h73.pt, checkpoints/cr1_empty_string_text_embeddings.pt)
+  https://huggingface.co/nvidia/Cosmos-H-Dreams
+  NVIDIA Open Model License
+  (https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-open-model-license/).
+  Downloaded from that repository at run time and not redistributed here.
+
+  lightx2v/Autoencoders, commit 043793f3b3a2ea8db7d0ed8b5a0e8134436d529b (Wan2.1_VAE.pth, lighttaew2_1.pth)
+  https://huggingface.co/lightx2v/Autoencoders, Apache-2.0. Downloaded at run time and not redistributed here.
+
+Third-party code used or followed
+  tt-metal / TTNN v0.81.0-rc1 (18b718f8cc9c9f15ecec754e28489d1dc915dd81), Tenstorrent, Apache-2.0, unmodified;
+  the Wan2.1 decoder runs its models/tt_dit Wan VAE modules.
+  NVIDIA Cosmos-H-Dreams and its vendored FlashDreams code (github.com/isaac-for-healthcare/Cosmos-H-Dreams,
+  commit dabb62f95c1b453d7a257a86ae222e9946a9b5e1), Apache-2.0: the fp32 reference (DiT, sampler, lighttae) is
+  written from it.
+  TAEHV (lighttae) decoder architecture by madebyollin (github.com/madebyollin/taehv), MIT; this repository's
+  decoder is written from FlashDreams' Apache-2.0 implementation of it.
+  Hugging Face diffusers (AutoencoderKLWan, host Wan2.1 encoder and cpu_fp32 decoder), Apache-2.0, a dependency.
+
+Data
+  code/tt_cosmos_dreams/samples/episode_001866_frame0.png and the 8 actions in episode_001866.reference.json are
+  from assets/example_data/offline/ of github.com/isaac-for-healthcare/Cosmos-H-Dreams at
+  dabb62f95c1b453d7a257a86ae222e9946a9b5e1, Apache-2.0 (NVIDIA, per that repository's REUSE.toml); the frame is
+  resized to 512 x 288 as the upstream example does. Details: code/tt_cosmos_dreams/samples/README.md. The
+  repository holds no patient data beyond this public example frame of a robot on a tabletop task.

@@ -1,0 +1,49 @@
+{
+ "what": "fp32 goldens of the official Cosmos-H-Dreams code on the CPU, regenerated on this PC; the frozen gates and the committed v1 manifest are unchanged inputs",
+ "command": "goldens/make_goldens.sh (code/scripts/make_goldens.py, --threads 8; heldout1: --seed 7 --action-offset 80)",
+ "splits": {
+  "v1": "seed 1, actions 0-31",
+  "heldout1": "seed 7, actions 80-111"
+ },
+ "checkpoints_sha256_equal_to_committed_manifest": true,
+ "v1_vs_committed_manifest": {
+  "files_with_equal_sha256": [
+   "inputs.pt"
+  ],
+  "files_total": 27,
+  "max_relative_diff_std_or_absmax": 1.6067249020893979e-06,
+  "at": "/ar1_call0/blocks[20]/absmax",
+  "max_relative_diff_any_summary_stat": 1.589487747313339e-05,
+  "at_any": "/ar0_call0/blocks[27]/mean",
+  "note": "not bit-identical (CPU summation order and thread count); summary statistics of every saved tensor agree to the relative differences above"
+ },
+ "heldout1": "no committed manifest to compare; manifest.heldout1.json records this run",
+ "timings_s": {
+  "v1": {
+   "load_s": 6.293807029724121,
+   "vae_encode_s": 1.0994434356689453,
+   "ar0_generate_s": 50.377933979034424,
+   "ar0_finalize_s": 9.617149829864502,
+   "ar0_lighttae_s": 1.739948034286499,
+   "ar1_generate_s": 57.26081037521362,
+   "ar1_finalize_s": 10.477263927459717,
+   "ar1_lighttae_s": 0.8527891635894775,
+   "ar2_generate_s": 61.00733494758606,
+   "ar2_finalize_s": 11.256898641586304,
+   "ar2_lighttae_s": 0.7983779907226562
+  },
+  "heldout1": {
+   "load_s": 6.2082061767578125,
+   "vae_encode_s": 1.0919079780578613,
+   "ar0_generate_s": 57.01565933227539,
+   "ar0_finalize_s": 12.793506622314453,
+   "ar0_lighttae_s": 2.3012924194335938,
+   "ar1_generate_s": 70.8924126625061,
+   "ar1_finalize_s": 11.426348686218262,
+   "ar1_lighttae_s": 1.0596904754638672,
+   "ar2_generate_s": 76.88060688972473,
+   "ar2_finalize_s": 13.83480167388916,
+   "ar2_lighttae_s": 1.0325112342834473
+  }
+ }
+}

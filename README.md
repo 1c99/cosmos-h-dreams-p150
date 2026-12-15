@@ -1,0 +1,107 @@
+**Research use only. Not a medical device. Not for diagnosis or treatment.**
+
+# Cosmos-H-Dreams on Tenstorrent p150a
+
+NVIDIA's Cosmos-H-Dreams action-conditioned surgical world model running on one Tenstorrent Blackhole p150a, with an fp32 CPU reference backend and an HTTP server.
+
+[![Licence: Apache-2.0](https://img.shields.io/badge/licence-Apache--2.0-blue)](LICENSE)
+[![CI](https://github.com/1c99/cosmos-h-dreams-p150/actions/workflows/ci.yml/badge.svg)](https://github.com/1c99/cosmos-h-dreams-p150/actions/workflows/ci.yml)
+[![tt-metal 18b718f8](https://img.shields.io/badge/tt--metal-18b718f8-6f42c1)](https://github.com/tenstorrent/tt-metal/tree/18b718f8cc9c9f15ecec754e28489d1dc915dd81)
+[![Status: Runs on p150a](https://img.shields.io/badge/status-Runs%20on%20p150a-green)](#results-on-tenstorrent-p150a)
+
+## What it does
+
+- Starts a rollout from one RGB endoscope frame (512 x 288), then turns each chunk of robot actions (44 values per action) into the next video frames: 9 on the first step, 12 after.
+- Runs the 28-block diffusion transformer, its attention cache and the frame decoder on the p150a (`tt`), or all of it in fp32 on any CPU (`cpu_fp32`), in two precision profiles: `fast` and `accurate` (the default).
+- Decodes frames with lighttae (the default) or the Wan2.1 VAE (`COSMOS_DREAMS_DECODER=wan`).
+- Serves `POST /reset`, `POST /step`, `GET /health` and `GET /info` with FastAPI, one rollout at a time.
+
+## Results on Tenstorrent p150a
+
+| measurement | fast | accurate | unit |
+| --- | --- | --- | --- |
+| DiT, one rollout step: 4 denoising forwards and 1 cache-writing forward (p50, N=12) | 1.30 | 1.36 | s |
+| Python `CosmosHDreams.step`, lighttae, 12 frames (p50, N=12) | 1.45 | 1.51 | s |
+| Frames per second, lighttae (12 warm steps) | 8.3 | 8.0 | frames/s |
+| Python `CosmosHDreams.step`, Wan2.1 VAE, 12 frames (p50, N=12) | 1.85 | 1.91 | s |
+| Frames per second, Wan2.1 VAE (12 warm steps) | 6.5 | 6.3 | frames/s |
+
+Source: [`speed/bench_accurate_lighttae.json`](packaging/evidence/p150/wavefive-r7-9700x/speed/bench_accurate_lighttae.json), [`speed/bench_accurate_wan.json`](packaging/evidence/p150/wavefive-r7-9700x/speed/bench_accurate_wan.json), [`speed/bench_fast_lighttae.json`](packaging/evidence/p150/wavefive-r7-9700x/speed/bench_fast_lighttae.json), [`speed/bench_fast_wan.json`](packaging/evidence/p150/wavefive-r7-9700x/speed/bench_fast_wan.json) in [`packaging/evidence/p150/wavefive-r7-9700x/`](https://github.com/1c99/cosmos-h-dreams-p150/tree/main/packaging/evidence/p150/wavefive-r7-9700x/).
+
+Measured on one p150a in the WAVEFIVE test PC (AMD Ryzen 7 9700X, 64 GB DDR5, PCIe Gen5 x16, Ubuntu 24.04.5, tt-metal v0.81.0-rc1 `18b718f8`), batch 1 unless stated. Status: **Runs on p150a**.
+
+Every speed row with its N, p90 and evidence file: [docs/PERFORMANCE.md](docs/PERFORMANCE.md).
+
+## Quickstart
+
+**Install.**
+
+```bash
+git clone https://github.com/1c99/cosmos-h-dreams-p150
+cd cosmos-h-dreams-p150
+pip install -e ".[server]"
+```
+
+**Run.**
+
+```python
+import numpy as np
+from PIL import Image
+from tt_cosmos_dreams.api import CosmosHDreams
+from tt_cosmos_dreams.samples import DIR, load_reference
+
+ref = load_reference()
+m = CosmosHDreams.from_pretrained(backend="cpu_fp32")   # backend="tt" on a p150a
+m.reset(np.asarray(Image.open(DIR / ref["frame"]).convert("RGB")), seed=ref["seed"])
+print(m.step(np.asarray(ref["actions"], np.float32)[: m.actions_needed()]).shape)   # (9, 288, 512, 3)
+```
+
+**Serve.**
+
+```bash
+COSMOS_DREAMS_BACKEND=tt python -m uvicorn --port 20000 tt_cosmos_dreams.server.app:app
+```
+
+More: [PYTHON.md](PYTHON.md) (Python API), [SERVING.md](SERVING.md) (HTTP server).
+
+## Validation
+
+**Accuracy validation in progress: the p150a outputs are being compared against fp32 reference outputs, using pass criteria fixed before measurement. Results will be published in v0.2.**
+
+## Limitations
+
+- Research use only. Generated frames are not real surgical video: the model follows the actions plausibly, not physically.
+- One start-frame resolution (512 x 288) and one robot setup, the JHU tabletop dVRK the checkpoint was trained for.
+- Not traced: every step is dispatched op by op, so the speed above includes host dispatch time.
+- Agreement with fp32 was measured on two 3-step rollouts from one start frame. Error growth beyond step 2 was not measured.
+- One rollout at a time per server. The served first step and `/reset` are slower than a warm step; see [docs/PERFORMANCE.md](docs/PERFORMANCE.md).
+
+## Citation
+
+Cite the upstream release: NVIDIA, [Cosmos-H-Dreams](https://huggingface.co/nvidia/Cosmos-H-Dreams) (model) and
+[isaac-for-healthcare/Cosmos-H-Dreams](https://github.com/isaac-for-healthcare/Cosmos-H-Dreams) (code).
+
+## Model licence and weights
+
+- **Weights are not in this repository and are never redistributed.** The code downloads
+  [nvidia/Cosmos-H-Dreams](https://huggingface.co/nvidia/Cosmos-H-Dreams) at commit
+  `cd02fd05d56edf0470140a21420dffabef415309`, and the decoder weights of
+  [lightx2v/Autoencoders](https://huggingface.co/lightx2v/Autoencoders) at commit
+  `043793f3b3a2ea8db7d0ed8b5a0e8134436d529b`, from Hugging Face the first time it runs.
+- **Upstream terms.** Cosmos-H-Dreams is released under the
+  [NVIDIA Open Model License](https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-open-model-license/)
+  ([model card](https://huggingface.co/nvidia/Cosmos-H-Dreams)). The decoder weights are Apache-2.0. Your use of
+  the weights is governed by those terms.
+- **Download.** Log in with your own Hugging Face account, accept any terms shown on the model page, then download:
+
+  ```bash
+  pip install -U "huggingface_hub[cli]"
+  hf auth login          # your own Hugging Face token
+  hf download nvidia/Cosmos-H-Dreams --revision cd02fd05d56edf0470140a21420dffabef415309 \
+    checkpoints/model_ema_bf16_jhutabletop_288x512_h73.pt checkpoints/cr1_empty_string_text_embeddings.pt
+  ```
+
+- **Code licence.** The code in this repository is Apache-2.0 ([LICENSE](LICENSE)); third-party attributions are
+  in [NOTICE](NOTICE).
+- **Data.** The sample frame and actions are from the Cosmos-H-Dreams repository's examples, Apache-2.0. See
+  [NOTICE](NOTICE) and `code/tt_cosmos_dreams/samples/README.md`.
