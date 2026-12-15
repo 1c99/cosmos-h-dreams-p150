@@ -1,0 +1,75 @@
+2026-12-11 13:46:40.923 | WARNING  | models.tt_dit.models.vae.vae_wan2_1:__init__:314 - Padding in_channels from 16 to 32
+2026-12-11 13:46:40.923 | WARNING  | models.tt_dit.utils.conv3d:get_conv3d_config:665 - conv3d blocking [fallback] (1, 1, 32, 384, (3, 3, 3), 5, 36, 64) -> channel_key=(32, 384, (3, 3, 3)) -> Cin=32 Cout=96 T=1 H=2 W=32
+2026-12-11 13:46:40.923 | WARNING  | models.tt_dit.utils.conv3d:get_conv3d_config:665 - conv3d blocking [fallback] (1, 1, 384, 384, (3, 3, 3), 5, 36, 64) -> channel_key=(384, 384, (3, 3, 3)) -> Cin=96 Cout=96 T=1 H=8 W=4
+2026-12-11 13:46:40.924 | WARNING  | models.tt_dit.utils.conv3d:get_conv3d_config:665 - conv3d blocking [fallback] (1, 1, 384, 384, (3, 3, 3), 5, 36, 64) -> channel_key=(384, 384, (3, 3, 3)) -> Cin=96 Cout=96 T=1 H=8 W=4
+2026-12-11 13:46:40.924 | WARNING  | models.tt_dit.utils.conv3d:get_conv3d_config:665 - conv3d blocking [fallback] (1, 1, 384, 384, (3, 3, 3), 5, 36, 64) -> channel_key=(384, 384, (3, 3, 3)) -> Cin=96 Cout=96 T=1 H=8 W=4
+2026-12-11 13:46:40.924 | WARNING  | models.tt_dit.utils.conv3d:get_conv3d_config:665 - conv3d blocking [fallback] (1, 1, 384, 384, (3, 3, 3), 5, 36, 64) -> channel_key=(384, 384, (3, 3, 3)) -> Cin=96 Cout=96 T=1 H=8 W=4
+2026-12-11 13:46:40.924 | WARNING  | models.tt_dit.utils.conv3d:get_conv3d_config:665 - conv3d blocking [fallback] (1, 1, 384, 384, (3, 3, 3), 5, 36, 64) -> channel_key=(384, 384, (3, 3, 3)) -> Cin=96 Cout=96 T=1 H=8 W=4
+2026-12-11 13:46:40.924 | WARNING  | models.tt_dit.utils.conv3d:get_conv3d_config:665 - conv3d blocking [fallback] (1, 1, 384, 384, (3, 3, 3), 5, 36, 64) -> channel_key=(384, 384, (3, 3, 3)) -> Cin=96 Cout=96 T=1 H=8 W=4
+2026-12-11 13:46:40.924 | WARNING  | models.tt_dit.utils.conv3d:get_conv3d_config:665 - conv3d blocking [fallback] (1, 1, 384, 384, (3, 3, 3), 5, 36, 64) -> channel_key=(384, 384, (3, 3, 3)) -> Cin=96 Cout=96 T=1 H=8 W=4
+2026-12-11 13:46:40.924 | WARNING  | models.tt_dit.utils.conv3d:get_conv3d_config:665 - conv3d blocking [fallback] (1, 1, 384, 384, (3, 3, 3), 5, 36, 64) -> channel_key=(384, 384, (3, 3, 3)) -> Cin=96 Cout=96 T=1 H=8 W=4
+2026-12-11 13:46:40.924 | WARNING  | models.tt_dit.utils.conv3d:get_conv3d_config:665 - conv3d blocking [fallback] (1, 1, 384, 384, (3, 3, 3), 5, 36, 64) -> channel_key=(384, 384, (3, 3, 3)) -> Cin=96 Cout=96 T=1 H=8 W=4
+2026-12-11 13:46:40.924 | WARNING  | models.tt_dit.utils.conv3d:get_conv3d_config:665 - conv3d blocking [fallback] (1, 1, 384, 384, (3, 3, 3), 5, 36, 64) -> channel_key=(384, 384, (3, 3, 3)) -> Cin=96 Cout=96 T=1 H=8 W=4
+2026-12-11 13:46:40.924 | WARNING  | models.tt_dit.utils.conv3d:get_conv3d_config:665 - conv3d blocking [fallback] (1, 1, 384, 192, (1, 3, 3), 6, 72, 128) -> channel_key=(384, 192, (1, 3, 3)) -> Cin=192 Cout=96 T=1 H=32 W=4
+2026-12-11 13:46:40.924 | WARNING  | models.tt_dit.utils.conv3d:get_conv3d_config:671 - conv3d blocking [NONE] (1, 1, 384, 768, (3, 1, 1), 5, 36, 64) -> no match in any table, using hardcoded default: Cin=384 Cout=32 T=1 H=1 W=1
+2026-12-11 13:46:40.924 | WARNING  | models.tt_dit.utils.conv3d:get_conv3d_config:665 - conv3d blocking [fallback] (1, 1, 192, 384, (3, 3, 3), 8, 72, 128) -> channel_key=(192, 384, (3, 3, 3)) -> Cin=64 Cout=128 T=1 H=8 W=4
+2026-12-11 13:46:40.924 | WARNING  | models.tt_dit.utils.conv3d:get_conv3d_config:665 - conv3d blocking [fallback] (1, 1, 384, 384, (3, 3, 3), 8, 72, 128) -> channel_key=(384, 384, (3, 3, 3)) -> Cin=96 Cout=96 T=1 H=8 W=4
+2026-12-11 13:46:40.924 | WARNING  | models.tt_dit.utils.conv3d:get_conv3d_config:665 - conv3d blocking [fallback] (1, 1, 384, 384, (3, 3, 3), 8, 72, 128) -> channel_key=(384, 384, (3, 3, 3)) -> Cin=96 Cout=96 T=1 H=8 W=4
+2026-12-11 13:46:40.924 | WARNING  | models.tt_dit.utils.conv3d:get_conv3d_config:665 - conv3d blocking [fallback] (1, 1, 384, 384, (3, 3, 3), 8, 72, 128) -> channel_key=(384, 384, (3, 3, 3)) -> Cin=96 Cout=96 T=1 H=8 W=4
+2026-12-11 13:46:40.924 | WARNING  | models.tt_dit.utils.conv3d:get_conv3d_config:665 - conv3d blocking [fallback] (1, 1, 384, 384, (3, 3, 3), 8, 72, 128) -> channel_key=(384, 384, (3, 3, 3)) -> Cin=96 Cout=96 T=1 H=8 W=4
+2026-12-11 13:46:40.925 | WARNING  | models.tt_dit.utils.conv3d:get_conv3d_config:665 - conv3d blocking [fallback] (1, 1, 384, 384, (3, 3, 3), 8, 72, 128) -> channel_key=(384, 384, (3, 3, 3)) -> Cin=96 Cout=96 T=1 H=8 W=4
+2026-12-11 13:46:40.925 | WARNING  | models.tt_dit.utils.conv3d:get_conv3d_config:665 - conv3d blocking [fallback] (1, 1, 384, 192, (1, 3, 3), 12, 144, 256) -> channel_key=(384, 192, (1, 3, 3)) -> Cin=192 Cout=96 T=1 H=32 W=4
+2026-12-11 13:46:40.925 | WARNING  | models.tt_dit.utils.conv3d:get_conv3d_config:671 - conv3d blocking [NONE] (1, 1, 384, 768, (3, 1, 1), 8, 72, 128) -> no match in any table, using hardcoded default: Cin=384 Cout=32 T=1 H=1 W=1
+2026-12-11 13:46:40.925 | WARNING  | models.tt_dit.utils.conv3d:get_conv3d_config:665 - conv3d blocking [fallback] (1, 1, 192, 192, (3, 3, 3), 14, 144, 256) -> channel_key=(192, 192, (3, 3, 3)) -> Cin=96 Cout=96 T=1 H=8 W=4
+2026-12-11 13:46:40.925 | WARNING  | models.tt_dit.utils.conv3d:get_conv3d_config:665 - conv3d blocking [fallback] (1, 1, 192, 192, (3, 3, 3), 14, 144, 256) -> channel_key=(192, 192, (3, 3, 3)) -> Cin=96 Cout=96 T=1 H=8 W=4
+2026-12-11 13:46:40.925 | WARNING  | models.tt_dit.utils.conv3d:get_conv3d_config:665 - conv3d blocking [fallback] (1, 1, 192, 192, (3, 3, 3), 14, 144, 256) -> channel_key=(192, 192, (3, 3, 3)) -> Cin=96 Cout=96 T=1 H=8 W=4
+2026-12-11 13:46:40.925 | WARNING  | models.tt_dit.utils.conv3d:get_conv3d_config:665 - conv3d blocking [fallback] (1, 1, 192, 192, (3, 3, 3), 14, 144, 256) -> channel_key=(192, 192, (3, 3, 3)) -> Cin=96 Cout=96 T=1 H=8 W=4
+2026-12-11 13:46:40.925 | WARNING  | models.tt_dit.utils.conv3d:get_conv3d_config:665 - conv3d blocking [fallback] (1, 1, 192, 192, (3, 3, 3), 14, 144, 256) -> channel_key=(192, 192, (3, 3, 3)) -> Cin=96 Cout=96 T=1 H=8 W=4
+2026-12-11 13:46:40.925 | WARNING  | models.tt_dit.utils.conv3d:get_conv3d_config:665 - conv3d blocking [fallback] (1, 1, 192, 192, (3, 3, 3), 14, 144, 256) -> channel_key=(192, 192, (3, 3, 3)) -> Cin=96 Cout=96 T=1 H=8 W=4
+2026-12-11 13:46:40.925 | WARNING  | models.tt_dit.utils.conv3d:get_conv3d_config:665 - conv3d blocking [fallback] (1, 1, 192, 96, (1, 3, 3), 12, 288, 512) -> channel_key=(192, 96, (1, 3, 3)) -> Cin=192 Cout=96 T=1 H=4 W=8
+2026-12-11 13:46:40.925 | WARNING  | models.tt_dit.utils.conv3d:get_conv3d_config:665 - conv3d blocking [fallback] (1, 1, 96, 96, (3, 3, 3), 14, 288, 512) -> channel_key=(96, 96, (3, 3, 3)) -> Cin=96 Cout=96 T=1 H=8 W=8
+2026-12-11 13:46:40.925 | WARNING  | models.tt_dit.utils.conv3d:get_conv3d_config:665 - conv3d blocking [fallback] (1, 1, 96, 96, (3, 3, 3), 14, 288, 512) -> channel_key=(96, 96, (3, 3, 3)) -> Cin=96 Cout=96 T=1 H=8 W=8
+2026-12-11 13:46:40.925 | WARNING  | models.tt_dit.utils.conv3d:get_conv3d_config:665 - conv3d blocking [fallback] (1, 1, 96, 96, (3, 3, 3), 14, 288, 512) -> channel_key=(96, 96, (3, 3, 3)) -> Cin=96 Cout=96 T=1 H=8 W=8
+2026-12-11 13:46:40.925 | WARNING  | models.tt_dit.utils.conv3d:get_conv3d_config:665 - conv3d blocking [fallback] (1, 1, 96, 96, (3, 3, 3), 14, 288, 512) -> channel_key=(96, 96, (3, 3, 3)) -> Cin=96 Cout=96 T=1 H=8 W=8
+2026-12-11 13:46:40.925 | WARNING  | models.tt_dit.utils.conv3d:get_conv3d_config:665 - conv3d blocking [fallback] (1, 1, 96, 96, (3, 3, 3), 14, 288, 512) -> channel_key=(96, 96, (3, 3, 3)) -> Cin=96 Cout=96 T=1 H=8 W=8
+2026-12-11 13:46:40.925 | WARNING  | models.tt_dit.utils.conv3d:get_conv3d_config:665 - conv3d blocking [fallback] (1, 1, 96, 96, (3, 3, 3), 14, 288, 512) -> channel_key=(96, 96, (3, 3, 3)) -> Cin=96 Cout=96 T=1 H=8 W=8
+2026-12-11 13:46:40.925 | WARNING  | models.tt_dit.utils.conv3d:get_conv3d_config:665 - conv3d blocking [fallback] (1, 1, 96, 3, (3, 3, 3), 14, 288, 512) -> channel_key=(96, 3, (3, 3, 3)) -> Cin=96 Cout=32 T=1 H=16 W=8
+2026-12-11 13:46:42.998 | WARNING  | models.tt_dit.utils.matmul:log_warning:50 - No known best blocking for (M, K, N) = (2304, 384, 1152) on 11x10 core grid; using default 8x8x8
+2026-12-11 13:46:43.010 | WARNING  | models.tt_dit.utils.matmul:log_warning:50 - No known best blocking for (M, K, N) = (2304, 384, 384) on 11x10 core grid; using default 8x8x8
+{"ar": 0, "dit_s": 1.1474540409999463, "wan_decode_s": 0.5016885670002011, "lighttae_decode_s": 0.3598750609999115, "frames": 9, "clean_latent": {"pcc": 0.9999663537978236, "nrmse": 0.008213354050007686, "max_abs": 0.03793001174926758}, "vae_pixels": {"pcc": 0.9999150984175019, "nrmse": 0.013393916819216877, "max_abs": 0.3761218786239624, "psnr_db": 51.495800224819135}, "lighttae_pixels": {"pcc": 0.9999523211794957, "nrmse": 0.010614099324452097, "max_abs": 0.1717534065246582, "psnr_db": 53.47120654839951}}
+{"ar": 1, "dit_s": 1.151907203000519, "wan_decode_s": 0.605094741999892, "lighttae_decode_s": 0.23038173399982043, "frames": 12, "clean_latent": {"pcc": 0.9999637612433276, "nrmse": 0.008586324794784042, "max_abs": 0.06608879566192627}, "vae_pixels": {"pcc": 0.9998635518251678, "nrmse": 0.01683979587323042, "max_abs": 0.4064387232065201, "psnr_db": 49.74467968861927}, "lighttae_pixels": {"pcc": 0.9999153500359473, "nrmse": 0.013414670706219593, "max_abs": 0.29037928581237793, "psnr_db": 51.69413929909477}}
+{"ar": 2, "dit_s": 1.2970191599997634, "wan_decode_s": 0.5505495099996551, "lighttae_decode_s": 0.14723348999996233, "frames": 12, "clean_latent": {"pcc": 0.9999521574882584, "nrmse": 0.009920101486979289, "max_abs": 0.06498724222183228}, "vae_pixels": {"pcc": 0.9998047944203807, "nrmse": 0.020216716800225028, "max_abs": 0.37095727026462555, "psnr_db": 48.703616966934405}, "lighttae_pixels": {"pcc": 0.9998766216220082, "nrmse": 0.01585579599095712, "max_abs": 0.2579134702682495, "psnr_db": 50.78541188378595}}
+{"ar": 3, "dit_s": 3.0126682740001343, "wan_decode_s": 0.5489351899996109, "lighttae_decode_s": 0.17142621199946007, "frames": 12}
+{"ar": 4, "dit_s": 1.3999587939997582, "wan_decode_s": 0.5531736709999677, "lighttae_decode_s": 0.17993854500036832, "frames": 12}
+{"ar": 5, "dit_s": 1.3675748249997923, "wan_decode_s": 0.5921262230003776, "lighttae_decode_s": 0.2354038590001437, "frames": 12}
+{"ar": 6, "dit_s": 1.4051253039997391, "wan_decode_s": 0.551379395999902, "lighttae_decode_s": 0.14728861500043422, "frames": 12}
+{"ar": 7, "dit_s": 1.3828561769996668, "wan_decode_s": 0.5557285830000183, "lighttae_decode_s": 0.18375392599955376, "frames": 12}
+{"ar": 8, "dit_s": 1.3995958549994612, "wan_decode_s": 0.5642254300000786, "lighttae_decode_s": 0.1940588449997449, "frames": 12}
+{"ar": 9, "dit_s": 1.4064618409993273, "wan_decode_s": 0.551834279999639, "lighttae_decode_s": 0.14913272699959634, "frames": 12}
+{"ar": 10, "dit_s": 1.3687531850000596, "wan_decode_s": 0.5523748300001898, "lighttae_decode_s": 0.14748123599929386, "frames": 12}
+{"ar": 11, "dit_s": 1.3650675210001282, "wan_decode_s": 0.5476166239996019, "lighttae_decode_s": 0.14566478699998697, "frames": 12}
+{"ar": 12, "dit_s": 1.3729877149999083, "wan_decode_s": 0.5532028880006692, "lighttae_decode_s": 0.14764293899952463, "frames": 12}
+{"ar": 13, "dit_s": 1.359732134999831, "wan_decode_s": 0.5489517080004589, "lighttae_decode_s": 0.14930209599970112, "frames": 12}
+{"profile": "accurate", "perturb": 0.0, "ar_steps": 14, "image_latent": "official Wan2.1 encode (vae_encode.pt)", "load_s": 10.453657374999239, "seed": 1, "warm_fps_wan": 5.872410351695894, "warm_fps_lighttae": 7.249603909062238, "warm_fps_dit_only": 8.087214181208696}
+nanobind: leaked 1 instances!
+ - leaked instance 0x6ffd7c1b4448 of type "ttnn._ttnn.tensor.MemoryConfig"
+nanobind: leaked 5 types!
+ - leaked type "Layout"
+ - leaked type "TensorMemoryLayout"
+ - leaked type "BufferType"
+ - leaked type "DataType"
+ - leaked type "ttnn._ttnn.tensor.MemoryConfig"
+nanobind: leaked 15 functions!
+ - leaked function "__eq__"
+ - leaked function "experimental_set_range_lockstep_allocation"
+ - leaked function "__ne__"
+ - leaked function "__repr__"
+ - leaked function "is_sharded"
+ - leaked function ""
+ - leaked function ""
+ - leaked function "__hash__"
+ - leaked function "to_json"
+ - leaked function "__init__"
+ - ... skipped remainder
+nanobind: this is likely caused by a reference counting issue in the binding code.
+See https://nanobind.readthedocs.io/en/latest/refleaks.html

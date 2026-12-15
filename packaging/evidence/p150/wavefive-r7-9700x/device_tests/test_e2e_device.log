@@ -1,0 +1,14 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.12, pytest-9.0.3, pluggy-1.7.0 -- ~/tt-metal/python_env/bin/python
+benchmark: 5.2.3 (defaults: timer=time.perf_counter disable_gc=False min_rounds=5 min_time=0.000005 max_time=1.0 calibration_precision=10 warmup=False warmup_iterations=100000)
+rootdir: ~/ports/cosmos-h-dreams-p150
+configfile: pyproject.toml
+plugins: repeat-0.9.4, dash-2.15.0, benchmark-5.2.3, cov-7.0.0, github-actions-annotate-failures-0.3.0, split-0.11.0, timeout-2.4.0, anyio-4.16.0
+collecting ... collected 4 items
+
+code/tt_cosmos_dreams/tests/test_e2e_device.py::test_rollout_meets_e2e_gates[gate-accurate] PASSED [ 25%]
+code/tt_cosmos_dreams/tests/test_e2e_device.py::test_rollout_meets_e2e_gates[gate-fast] PASSED [ 50%]
+code/tt_cosmos_dreams/tests/test_e2e_device.py::test_rollout_meets_e2e_gates[heldout-accurate] PASSED [ 75%]
+code/tt_cosmos_dreams/tests/test_e2e_device.py::test_rollout_meets_e2e_gates[heldout-fast] PASSED [100%]
+
+========================= 4 passed in 87.77s (0:01:27) =========================
