@@ -375,7 +375,7 @@
   36,
   64
  ],
- "source": "inputs of the official Cosmos-H-Dreams example; the fp32 output frames ship in v0.2",
+ "source": "inputs of the official Cosmos-H-Dreams example; the fp32 output frames are not in this release",
  "upstream_git": "dabb62f95c1b453d7a257a86ae222e9946a9b5e1",
  "frames": {}
 }

@@ -12,3 +12,4 @@ jobs/*.log
 jobs/*.exit
 generated/
 jobs/*.json
+eval/cache/

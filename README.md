@@ -12,7 +12,7 @@ NVIDIA's Cosmos-H-Dreams action-conditioned surgical world model running on one 
 ## What it does
 
 - Starts a rollout from one RGB endoscope frame (512 x 288), then turns each chunk of robot actions (44 values per action) into the next video frames: 9 on the first step, 12 after.
-- Runs the 28-block diffusion transformer, its attention cache and the frame decoder on the p150a (`tt`), or all of it in fp32 on any CPU (`cpu_fp32`), in two precision profiles: `fast` and `accurate` (the default).
+- Runs the 28-block diffusion transformer, its attention cache and the frame decoder on the p150a (`tt`), or all of it in fp32 on any CPU (`cpu_fp32`), in two precision profiles: `fast` (bfloat8_b block matmul weights at HiFi2) and `accurate` (bf16, HiFi4, the default).
 - Decodes frames with lighttae (the default) or the Wan2.1 VAE (`COSMOS_DREAMS_DECODER=wan`).
 - Serves `POST /reset`, `POST /step`, `GET /health` and `GET /info` with FastAPI, one rollout at a time.
 
@@ -28,7 +28,7 @@ NVIDIA's Cosmos-H-Dreams action-conditioned surgical world model running on one 
 
 Source: [`speed/bench_accurate_lighttae.json`](packaging/evidence/p150/wavefive-r7-9700x/speed/bench_accurate_lighttae.json), [`speed/bench_accurate_wan.json`](packaging/evidence/p150/wavefive-r7-9700x/speed/bench_accurate_wan.json), [`speed/bench_fast_lighttae.json`](packaging/evidence/p150/wavefive-r7-9700x/speed/bench_fast_lighttae.json), [`speed/bench_fast_wan.json`](packaging/evidence/p150/wavefive-r7-9700x/speed/bench_fast_wan.json) in [`packaging/evidence/p150/wavefive-r7-9700x/`](https://github.com/1c99/cosmos-h-dreams-p150/tree/main/packaging/evidence/p150/wavefive-r7-9700x/).
 
-Measured on one p150a in the WAVEFIVE test PC (AMD Ryzen 7 9700X, 64 GB DDR5, PCIe Gen5 x16, Ubuntu 24.04.5, tt-metal v0.81.0-rc1 `18b718f8`), batch 1 unless stated. Status: **Runs on p150a**.
+Measured on one p150a in the WAVEFIVE test PC (AMD Ryzen 7 9700X, 64 GB DDR5, PCIe Gen5 x16, Ubuntu 24.04.5, tt-metal v0.81.0-rc1 `18b718f8`), batch 1 unless stated. Status: **Runs on p150a** (it runs; accuracy is in [Accuracy](#accuracy)).
 
 Every speed row with its N, p90 and evidence file: [docs/PERFORMANCE.md](docs/PERFORMANCE.md).
 
@@ -64,9 +64,23 @@ COSMOS_DREAMS_BACKEND=tt python -m uvicorn --port 20000 tt_cosmos_dreams.server.
 
 More: [PYTHON.md](PYTHON.md) (Python API), [SERVING.md](SERVING.md) (HTTP server).
 
-## Validation
+## Accuracy
 
-**Accuracy validation in progress: the p150a outputs are being compared against fp32 reference outputs, using pass criteria fixed before measurement. Results will be published in v0.2.**
+This check asks one question: does the p150a give the same answer as the same model on a CPU? It does not measure how often the model is right on real cases (clinical or task accuracy).
+
+Accuracy check v2 compares each p150a output with the fp32 output of the same model on a CPU.
+The p150a computes in lower precision than an fp32 CPU, so its answer differs a little from the fp32 answer. To judge how much difference is normal, the same model also ran in bf16 on the CPU. How far that bf16 CPU answer lands from the fp32 answer (`e_ref`) is the **bf16 envelope**: how much the answer naturally moves at bf16 precision. A row passes when the p150a's distance from the fp32 answer (`d_device`) is at most 1.5 x `e_ref` plus a small floor; together that is the `bound`. The rule, the factor and the floors were fixed before anything was measured ([pre-registration](https://github.com/1c99/tt-med/blob/main/docs/GATES_V2_PREREG.md)). An [addendum](https://github.com/1c99/tt-med/blob/main/docs/GATES_V2_1_ADDENDUM.md) of 2026-12-16 added two rules. It changed no constant and re-scored no result, and it discloses two ports measured before it.
+
+| profile | rows | PASS | FAIL | NO-DATA | NOT-GATED | INCONCLUSIVE |
+| --- | --- | --- | --- | --- | --- | --- |
+| `accurate` | 6 | 6 | 0 | 0 | 0 | 0 |
+| `fast` | 6 | 6 | 0 | 0 | 0 | 0 |
+
+Port verdict: **PASS** (no row failed, and at least one passed). Scored on 2026-12-17 on the WAVEFIVE p150a, code at `81b9272`.
+
+The speed numbers above come from separate runs, not from this check. Commit hashes on this page (for example `81b9272`) are from the development history, which is not public, so they cannot be looked up in this repository. `results.json` records the commit of the run, and `build_info.json` records the sha256 of the `code/` folder this release ships.
+
+Every row with its numbers: [docs/ACCURACY.md](docs/ACCURACY.md). Evidence: [`cleanroom-v2/results.json`](packaging/evidence/p150/wavefive-r7-9700x/cleanroom-v2/results.json), [`eval/v2/reference_manifest.v2.json`](eval/v2/reference_manifest.v2.json) (reference manifest).
 
 ## Limitations
 
@@ -79,7 +93,8 @@ More: [PYTHON.md](PYTHON.md) (Python API), [SERVING.md](SERVING.md) (HTTP server
 ## Citation
 
 Cite the upstream release: NVIDIA, [Cosmos-H-Dreams](https://huggingface.co/nvidia/Cosmos-H-Dreams) (model) and
-[isaac-for-healthcare/Cosmos-H-Dreams](https://github.com/isaac-for-healthcare/Cosmos-H-Dreams) (code).
+[isaac-for-healthcare/Cosmos-H-Dreams](https://github.com/isaac-for-healthcare/Cosmos-H-Dreams) (code). Paper cited on
+the original model card: [World Simulation with Video Foundation Models for Physical AI](https://arxiv.org/abs/2511.00062).
 
 ## Model licence and weights
 
