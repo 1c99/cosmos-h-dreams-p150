@@ -23,6 +23,8 @@ source:
   tt_metal: {repo: "https://github.com/tenstorrent/tt-metal.git", ref: "18b718f8cc9c9f15ecec754e28489d1dc915dd81"}
   # The import closure of tt_cosmos_dreams in tt-metal's models/: the tt_dit Wan2.1 VAE decoder.
   code:
+    # models/common/utility_functions.py (and the other models/common shims) re-export this top-level tt-metal package.
+    - tt_py_test_utils_common
     - models/common/utility_functions.py
     - models/tt_dit/layers/linear.py
     - models/tt_dit/layers/lora.py
@@ -32,9 +34,12 @@ source:
     - models/tt_dit/models/vae/vae_wan2_1.py
     - models/tt_dit/parallel/config.py
     - models/tt_dit/parallel/manager.py
+    - models/tt_dit/utils/agmm_rules.py
     - models/tt_dit/utils/cache.py
     - models/tt_dit/utils/conv3d.py
+    - models/tt_dit/utils/dram_probe.py
     - models/tt_dit/utils/matmul.py
+    - models/tt_dit/utils/mmrs_rules.py
     - models/tt_dit/utils/progress.py
     - models/tt_dit/utils/substate.py
     - models/tt_dit/utils/tensor.py
@@ -87,11 +92,12 @@ verify:
 
 card:
   attribution: >-
-    Derived from [nvidia/Cosmos-H-Dreams](https://huggingface.co/nvidia/Cosmos-H-Dreams) by NVIDIA, unmodified
-    weights, and NVIDIA's Cosmos-H-Dreams runtime (github.com/isaac-for-healthcare/Cosmos-H-Dreams, which vendors
-    FlashDreams). The Wan2.1 VAE and lighttae decoder weights are the files that runtime downloads from
-    [lightx2v/Autoencoders](https://huggingface.co/lightx2v/Autoencoders). See the original model card for training
-    data and evaluation.
+    Derived from [nvidia/Cosmos-H-Dreams](https://huggingface.co/nvidia/Cosmos-H-Dreams) by NVIDIA, unmodified weights,
+    and NVIDIA's Cosmos-H-Dreams runtime (github.com/isaac-for-healthcare/Cosmos-H-Dreams, which vendors FlashDreams).
+    The Wan2.1 VAE and lighttae decoder weights are the files that runtime downloads from
+    [lightx2v/Autoencoders](https://huggingface.co/lightx2v/Autoencoders). Paper cited on the original model card:
+    [World Simulation with Video Foundation Models for Physical AI](https://arxiv.org/abs/2511.00062). See the original
+    model card for training data and evaluation.
   description: >-
     Cosmos-H-Dreams, a 2B-parameter action-conditioned world model of a surgical robot's endoscope view, distilled
     for few-step causal generation from Cosmos-H-Surgical-Simulator. One RGB frame starts a rollout; each step then
@@ -106,6 +112,8 @@ card:
     Research on surgical robot learning: generating plausible endoscope video for a sequence of robot actions, for
     example to try policies in a learned simulator. Not for patient care and not a substitute for real surgical
     video.
+  prerequisites: |
+    - About 4.4 GB of free disk for the weights, fetched at serve time, plus 0.55 GB for the two decoder files the app downloads on first start
   quickstart: |
     Start a rollout from the shipped sample frame (from NVIDIA's Cosmos-H-Dreams examples, Apache-2.0) and take one
     step with its recorded actions:
@@ -137,7 +145,7 @@ card:
     `tt_cosmos_dreams.api.CosmosHDreams.from_pretrained(backend="tt")` gives `reset(frame)` and `step(actions)`
     (`PYTHON.md`).
   performance: |
-    Accuracy validation in progress: the p150a outputs are being compared against fp32 reference outputs, using pass criteria fixed before measurement. Results will be published in v0.2.
+    Accuracy check v2 on the WAVEFIVE p150a, scored 2026-12-17: port verdict PASS; `accurate` 6 PASS; `fast` 6 PASS. It measures agreement with the same model in fp32 on a CPU, not clinical accuracy. Every row with its numbers: https://github.com/1c99/cosmos-h-dreams-p150/blob/main/docs/ACCURACY.md
 
     ### Speed on a p150
 

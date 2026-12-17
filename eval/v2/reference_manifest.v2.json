@@ -1,0 +1,95 @@
+{
+ "schema": "tt-med/reference-manifest/v2",
+ "port": "cosmos-h-dreams-p150",
+ "port_commit": "85108e5c9cc0351edb8cdba7dd16a264ab437d6f",
+ "host": {
+  "label": "wavefive-r7-9700x",
+  "cpu": "AMD Ryzen 7 9700X 8-Core Processor",
+  "os": "Linux 7.0.0-44-generic",
+  "python": "3.12.12",
+  "torch": "2.11.0+cpu",
+  "numpy": "2.2.6",
+  "aten_cpu_capability": "AVX2",
+  "torch_threads": 8,
+  "interop_threads": 16,
+  "mkl": true,
+  "mkldnn": true,
+  "env": {
+   "ATEN_CPU_CAPABILITY": "avx2",
+   "MKL_CBWR": "AVX2,STRICT",
+   "ONEDNN_MAX_CPU_ISA": "AVX2",
+   "OMP_NUM_THREADS": "8",
+   "MKL_NUM_THREADS": "8"
+  },
+  "deviations": []
+ },
+ "entries": [
+  {
+   "role": "fp32",
+   "sample": "all",
+   "split": "gate",
+   "status": "ok",
+   "path": "eval/cache/v2/gate.fp32.safetensors",
+   "sha256": "9a3253458d0d60a8bf6285ba06ec491e75d4f4e4aa1d7456fcf88a6402bd4172",
+   "bytes": 118113048,
+   "tensor_sha256": "3b86d67069e4ccf50bb12387bb57c12164b86865132105a2b82636352e21ef9b",
+   "computed_at_commit": "b0adad9142f780cd8cbbf6b4268693dbb64c5065"
+  },
+  {
+   "role": "fp32",
+   "sample": "all",
+   "split": "heldout",
+   "status": "ok",
+   "path": "eval/cache/v2/heldout.fp32.safetensors",
+   "sha256": "2e594373e9dd589be0103f90b24420d72fdea2d7a003e28bd005ac9af723e874",
+   "bytes": 118113048,
+   "tensor_sha256": "13f3ea606c9290049b0e3c6f572ced870155a4c826562e2466950eaccc860f7b",
+   "computed_at_commit": "b0adad9142f780cd8cbbf6b4268693dbb64c5065"
+  },
+  {
+   "role": "bf16",
+   "sample": "all",
+   "split": "gate",
+   "status": "ok",
+   "path": "eval/cache/v2/gate.bf16.safetensors",
+   "sha256": "d7f15b9733807e6e6cd28c5e7fe36b90880d0a88ac12da93d6ff5a27d6cbc2ca",
+   "bytes": 118113048,
+   "tensor_sha256": "af131730e4a12ae5eb5ba490fc73c71318d7808e08ffb1917dfc8d0ed6936e25",
+   "computed_at_commit": "85108e5c9cc0351edb8cdba7dd16a264ab437d6f"
+  },
+  {
+   "role": "bf16",
+   "sample": "all",
+   "split": "heldout",
+   "status": "ok",
+   "path": "eval/cache/v2/heldout.bf16.safetensors",
+   "sha256": "f1fdc1ec8c761efebd607ac839a6e0232ecb95c27dcdbc89ed94de2f133e28fb",
+   "bytes": 118113048,
+   "tensor_sha256": "9b967d26008b84c8411453bd765a5cd4d17b07f2b3300b979f00e491dee21121",
+   "computed_at_commit": "85108e5c9cc0351edb8cdba7dd16a264ab437d6f"
+  }
+ ],
+ "inputs": {
+  "gate": {
+   "seed": 1,
+   "action_offset": 0,
+   "ar_steps": 3,
+   "upstream_files": {
+    "episode_001866_frame0.png": "78444a610f3f435f3d17d75830decd2a1a08b26b956ffb22fcfb94da21f00dc2",
+    "trajectory.npy": "daf64555262c5bf957f73e1b3290385f1b98b1ab70739f958d9a6d6c364b06a7"
+   },
+   "device_inputs_sha256": "08bdad33e8d6d9df29e88631dc4bb943bed8e5b04aec1012a4644f1fd98211b3"
+  },
+  "heldout": {
+   "seed": 7,
+   "action_offset": 80,
+   "ar_steps": 3,
+   "upstream_files": {
+    "episode_001866_frame0.png": "78444a610f3f435f3d17d75830decd2a1a08b26b956ffb22fcfb94da21f00dc2",
+    "trajectory.npy": "daf64555262c5bf957f73e1b3290385f1b98b1ab70739f958d9a6d6c364b06a7"
+   },
+   "device_inputs_sha256": "e91e4085ba7a6c8e7ad595afe37c588be0ad0e09cfa61a15543d89eb5bf2dd9f"
+  }
+ },
+ "created": "2026-12-17T05:31:26+09:00"
+}

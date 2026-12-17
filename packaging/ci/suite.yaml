@@ -1,0 +1,28 @@
+# Device CI for tt-med ci-device and tt-med bench (tt-med docs/CI.md). Same commands as the 2026-12-11 p150a runs.
+schema: tt-med-ci/1
+port: cosmos-h-dreams-p150
+env:
+  PYTHONPATH: "{repo}/code:$TT_METAL_HOME"
+  HF_HUB_OFFLINE: "1"
+  COSMOS_DREAMS_DATA: "{data}"
+  COSMOS_DREAMS_WEIGHTS_DIR: "{data}/weights"
+device_suite:
+  - step: pcc
+    pytest: ["-q", "-m", "device", "code/tt_cosmos_dreams/tests/test_pcc_device.py"]
+    env: {}
+  - step: e2e
+    pytest: ["-q", "-m", "device", "code/tt_cosmos_dreams/tests/test_e2e_device.py"]
+    env: {}
+bench:
+  - run: fast
+    argv: ["python", "code/scripts/bench.py", "--backend", "tt", "--profile", "fast", "--decoder", "lighttae", "--steps",
+           "12", "--warmup", "3", "--out", "{out}"]
+    metrics:
+      - {name: lighttae_fps, path: [fps], unit: frames/s, better: higher, n: 12,
+         evidence: packaging/evidence/p150/wavefive-r7-9700x/speed/bench_fast_lighttae.json}
+  - run: accurate
+    argv: ["python", "code/scripts/bench.py", "--backend", "tt", "--profile", "accurate", "--decoder", "lighttae",
+           "--steps", "12", "--warmup", "3", "--out", "{out}"]
+    metrics:
+      - {name: lighttae_fps, path: [fps], unit: frames/s, better: higher, n: 12,
+         evidence: packaging/evidence/p150/wavefive-r7-9700x/speed/bench_accurate_lighttae.json}
