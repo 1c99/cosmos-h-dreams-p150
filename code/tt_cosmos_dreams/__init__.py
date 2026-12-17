@@ -1,6 +1,6 @@
 """Cosmos-H-Dreams (NVIDIA, 2B action-conditioned surgical world model) on a Tenstorrent Blackhole p150."""
 
-__version__ = "0.2.0"
+__version__ = "0.2.1"
 PACKAGE_REPO = "1c99/cosmos-h-dreams-p150"
 
 
