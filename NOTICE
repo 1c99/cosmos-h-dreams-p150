@@ -27,6 +27,7 @@ Third-party code used or followed
   TAEHV (lighttae) decoder architecture by madebyollin (github.com/madebyollin/taehv), MIT; this repository's
   decoder is written from FlashDreams' Apache-2.0 implementation of it.
   Hugging Face diffusers (AutoencoderKLWan, host Wan2.1 encoder and cpu_fp32 decoder), Apache-2.0, a dependency.
+  tt-med-common (code/tt_cosmos_dreams/_vendor/tt_med_common), the shared code of the tt-med ports, Apache-2.0.
 
 Data
   code/tt_cosmos_dreams/samples/episode_001866_frame0.png and the 8 actions in episode_001866.reference.json are
