@@ -6,6 +6,13 @@ All notable changes to cosmos-h-dreams-p150 are listed here. The format follows
 
 ## [Unreleased]
 
+## [0.2.3] - 2026-12-18
+
+### Fixed
+
+- Model card, speed section: it named `packaging/evidence/p150/wavefive-r7-9700x/` and `docs/PERFORMANCE.md` as plain
+  paths, which the Hugging Face package does not ship. Both are now GitHub URLs.
+
 ## [0.2.2] - 2026-12-18
 
 ### Changed
