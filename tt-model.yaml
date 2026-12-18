@@ -53,7 +53,10 @@ source:
 runtime:
   app: "tt_cosmos_dreams.server.app:app"
   mesh_shape_env: TT_MESH_SHAPE
+  # torch==2.11.0 (CPU wheel) is the WAVEFIVE reference environment and tt-metal 18b718f8's own pin. tt-model reads
+  # that pin only from a local tt-metal tree; source.tt_metal here is a git ref, so it is pinned explicitly.
   packages:
+    - "torch==2.11.0"
     - "numpy>=1.24.4,<2"
     - huggingface_hub
     - "diffusers==0.38.0"
@@ -89,6 +92,7 @@ verify:
   - "from tt_cosmos_dreams.tt.profiles import PROFILES; assert set(PROFILES) == {'fast', 'accurate'}"
   - "from models.tt_dit.models.vae.vae_wan2_1 import WanDecoder"
   - "from tt_cosmos_dreams.samples import load_reference; assert len(load_reference()['actions']) == 8"
+  - "import torch; assert torch.__version__ == '2.11.0+cpu', torch.__version__"
 
 card:
   attribution: >-
@@ -162,7 +166,7 @@ card:
     - One start-frame resolution (512 x 288) and one robot setup, the JHU tabletop dVRK the checkpoint was trained for.
     - Not traced: every step is dispatched op by op, so the speed above includes host dispatch time.
     - Agreement with fp32 was measured on two 3-step rollouts from one start frame. Error growth beyond step 2 was not measured.
-    - One rollout at a time per server. The served first step and `/reset` are slower than a warm step; see [docs/PERFORMANCE.md](docs/PERFORMANCE.md).
+    - One rollout at a time per server. The served first step and `/reset` are slower than a warm step; see [docs/PERFORMANCE.md](https://github.com/1c99/cosmos-h-dreams-p150/blob/main/docs/PERFORMANCE.md).
   licensing: |
     - Weights: [nvidia/Cosmos-H-Dreams](https://huggingface.co/nvidia/Cosmos-H-Dreams) at commit `cd02fd05d56edf0470140a21420dffabef415309`, NVIDIA Open Model License, downloaded at serve time, not redistributed here. Decoder weights: [lightx2v/Autoencoders](https://huggingface.co/lightx2v/Autoencoders) at commit `043793f3b3a2ea8db7d0ed8b5a0e8134436d529b` (`Wan2.1_VAE.pth`, `lighttaew2_1.pth`), Apache-2.0, downloaded at serve time.
     - Upstream code: the fp32 reference (DiT, sampler, lighttae) is written from NVIDIA's Cosmos-H-Dreams and FlashDreams code (Apache-2.0); diffusers (Apache-2.0) runs the host Wan2.1 encoder.
@@ -172,12 +176,11 @@ card:
     - Samples: `code/tt_cosmos_dreams/samples/episode_001866_frame0.png` and the 8 actions in `episode_001866.reference.json`, from the Cosmos-H-Dreams repository's examples, Apache-2.0.
     - Media: none shipped.
   related: |
+    - [1c99/gr00t-h-p150](https://huggingface.co/1c99/gr00t-h-p150): GR00T-H-N1.7 surgical vision-language-action policy on the p150.
+    - [1c99/nnunet-resenc-p150](https://huggingface.co/1c99/nnunet-resenc-p150): nnU-Net ResEnc 3D CT and MR segmentation on the p150.
     - [1c99/rad-dino-p150](https://huggingface.co/1c99/rad-dino-p150): RAD-DINO chest X-ray image encoder on the p150.
-    - [1c99/medsam-p150](https://huggingface.co/1c99/medsam-p150): MedSAM box-prompted medical image segmentation on the p150.
+    - [1c99/midnight-p150](https://huggingface.co/1c99/midnight-p150): Midnight histology tile embeddings on the p150.
     - [1c99/totalsegmentator-p150](https://huggingface.co/1c99/totalsegmentator-p150): TotalSegmentator CT and MR segmentation on the p150.
-    - [1c99/medgemma-4b-p150](https://huggingface.co/1c99/medgemma-4b-p150): MedGemma 4B medical image-text model on the p150.
-    - [1c99/flexray-p150](https://huggingface.co/1c99/flexray-p150): FleXray anatomy segmentation in 2D X-ray radiographs on the p150.
-    - [1c99/h-optimus-0-p150](https://huggingface.co/1c99/h-optimus-0-p150): H-optimus-0 pathology tile encoder on the p150.
   license:
     id: other
     name: NVIDIA Open Model License

@@ -88,7 +88,7 @@ Every row with its numbers: [docs/ACCURACY.md](docs/ACCURACY.md). Evidence: [`cl
 - One start-frame resolution (512 x 288) and one robot setup, the JHU tabletop dVRK the checkpoint was trained for.
 - Not traced: every step is dispatched op by op, so the speed above includes host dispatch time.
 - Agreement with fp32 was measured on two 3-step rollouts from one start frame. Error growth beyond step 2 was not measured.
-- One rollout at a time per server. The served first step and `/reset` are slower than a warm step; see [docs/PERFORMANCE.md](docs/PERFORMANCE.md).
+- One rollout at a time per server. The served first step and `/reset` are slower than a warm step; see [docs/PERFORMANCE.md](https://github.com/1c99/cosmos-h-dreams-p150/blob/main/docs/PERFORMANCE.md).
 
 ## Citation
 
