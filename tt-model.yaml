@@ -153,7 +153,7 @@ card:
 
     ### Speed on a p150
 
-    Measured on one p150a in the WAVEFIVE test PC (AMD Ryzen 7 9700X, 64 GB DDR5, PCIe Gen5 x16, Ubuntu 24.04.5, tt-metal v0.81.0-rc1 `18b718f8`), batch 1 unless stated. Each number is read from the evidence in `packaging/evidence/p150/wavefive-r7-9700x/`; `docs/PERFORMANCE.md` has every speed row and how it was measured.
+    Measured on one p150a in the WAVEFIVE test PC (AMD Ryzen 7 9700X, 64 GB DDR5, PCIe Gen5 x16, Ubuntu 24.04.5, tt-metal v0.81.0-rc1 `18b718f8`), batch 1 unless stated. Each number is read from the evidence at https://github.com/1c99/cosmos-h-dreams-p150/tree/main/packaging/evidence/p150/wavefive-r7-9700x, and https://github.com/1c99/cosmos-h-dreams-p150/blob/main/docs/PERFORMANCE.md has every speed row and how it was measured.
 
     - DiT, one rollout step: 4 denoising forwards and 1 cache-writing forward (p50, N=12): 1.30 seconds (`fast`), 1.36 seconds (`accurate`)
     - Python `CosmosHDreams.step`, lighttae, 12 frames (p50, N=12): 1.45 seconds (`fast`), 1.51 seconds (`accurate`)
