@@ -1,10 +1,10 @@
 {
  "schema": "tt-medical-build-info/1",
  "bundle": "cosmos-h-dreams-p150",
- "recorded_at": "2026-12-17T05:16:38Z",
+ "recorded_at": "2026-12-18T09:50:27Z",
  "image": null,
  "image_status": "not built: tt-model package --container needs amd64 Docker; not run",
- "code_sha256": "04fa675b0800c8538c9d45183cdd11a752ba0f90829ea0b4807a44b4cf57f17e",
+ "code_sha256": "89617553c614d33bc5844f2867d68b3925e28727f869579ab88789f7939e3e0f",
  "tt_metal": {
   "sha": "18b718f8cc9c9f15ecec754e28489d1dc915dd81",
   "describe": "v0.81.0-rc1",
