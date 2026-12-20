@@ -6,6 +6,19 @@ All notable changes to cosmos-h-dreams-p150 are listed here. The format follows
 
 ## [Unreleased]
 
+## [0.2.4] - 2026-12-20
+
+### Changed
+
+- CI installs `torch==2.11.0` and `torchvision==0.26.0` (CPU wheels), the versions of the WAVEFIVE reference
+  environment and tt-metal `18b718f8`, instead of the newest wheels.
+
+### Fixed
+
+- Model card `related`: it links every other 1c99 package published on the Hugging Face Hub (`gr00t-h-p150`,
+  `nnunet-resenc-p150`, `rad-dino-p150`, `midnight-p150`, `totalsegmentator-p150` and `fast-foundationstereo-p150`)
+  and no unpublished one.
+
 ## [0.2.3] - 2026-12-18
 
 ### Fixed

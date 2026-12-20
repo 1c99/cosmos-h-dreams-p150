@@ -181,6 +181,7 @@ card:
     - [1c99/rad-dino-p150](https://huggingface.co/1c99/rad-dino-p150): RAD-DINO chest X-ray image encoder on the p150.
     - [1c99/midnight-p150](https://huggingface.co/1c99/midnight-p150): Midnight histology tile embeddings on the p150.
     - [1c99/totalsegmentator-p150](https://huggingface.co/1c99/totalsegmentator-p150): TotalSegmentator CT and MR segmentation on the p150.
+    - [1c99/fast-foundationstereo-p150](https://huggingface.co/1c99/fast-foundationstereo-p150): C-Fast-FoundationStereo stereo disparity network on the p150.
   license:
     id: other
     name: NVIDIA Open Model License
