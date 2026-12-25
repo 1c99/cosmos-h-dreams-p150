@@ -103,6 +103,7 @@ the original model card: [World Simulation with Video Foundation Models for Phys
   `cd02fd05d56edf0470140a21420dffabef415309`, and the decoder weights of
   [lightx2v/Autoencoders](https://huggingface.co/lightx2v/Autoencoders) at commit
   `043793f3b3a2ea8db7d0ed8b5a0e8134436d529b`, from Hugging Face the first time it runs.
+- **Built on NVIDIA Cosmos.**
 - **Upstream terms.** Cosmos-H-Dreams is released under the
   [NVIDIA Open Model License](https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-open-model-license/)
   ([model card](https://huggingface.co/nvidia/Cosmos-H-Dreams)). The decoder weights are Apache-2.0. Your use of

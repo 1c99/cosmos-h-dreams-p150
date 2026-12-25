@@ -6,6 +6,12 @@ All notable changes to cosmos-h-dreams-p150 are listed here. The format follows
 
 ## [Unreleased]
 
+## [0.2.5] - 2026-12-25
+
+### Fixed
+
+- README, NOTICE and model card say "Built on NVIDIA Cosmos", as section 3.2 of the NVIDIA Open Model License asks.
+
 ## [0.2.4] - 2026-12-20
 
 ### Changed

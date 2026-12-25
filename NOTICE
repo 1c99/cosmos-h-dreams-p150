@@ -7,6 +7,8 @@ It is unofficial and is not affiliated with or endorsed by Tenstorrent, NVIDIA o
 Research use only. Not a medical device. Not for diagnosis or treatment. Generated frames are not real surgical
 video.
 
+Built on NVIDIA Cosmos
+
 Model weights (not included in this repository)
   nvidia/Cosmos-H-Dreams, commit cd02fd05d56edf0470140a21420dffabef415309
   (checkpoints/model_ema_bf16_jhutabletop_288x512_h73.pt, checkpoints/cr1_empty_string_text_embeddings.pt)

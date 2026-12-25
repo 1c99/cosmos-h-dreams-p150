@@ -96,7 +96,7 @@ verify:
 
 card:
   attribution: >-
-    Derived from [nvidia/Cosmos-H-Dreams](https://huggingface.co/nvidia/Cosmos-H-Dreams) by NVIDIA, unmodified weights,
+    Built on NVIDIA Cosmos. Derived from [nvidia/Cosmos-H-Dreams](https://huggingface.co/nvidia/Cosmos-H-Dreams) by NVIDIA, unmodified weights,
     and NVIDIA's Cosmos-H-Dreams runtime (github.com/isaac-for-healthcare/Cosmos-H-Dreams, which vendors FlashDreams).
     The Wan2.1 VAE and lighttae decoder weights are the files that runtime downloads from
     [lightx2v/Autoencoders](https://huggingface.co/lightx2v/Autoencoders). Paper cited on the original model card:
