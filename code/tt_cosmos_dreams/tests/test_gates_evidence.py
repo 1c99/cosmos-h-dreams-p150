@@ -39,11 +39,11 @@ def test_negative_controls_fail(path):
     assert failures(G["gates"][profile], kind, json.loads(path.read_text()))
 
 
-WAVEFIVE = "wavefive-r7-9700x"
-WAVEFIVE_META = {"env.json", "goldens.json", "platform.json"}
+CARD_DIR = "wavefive-r7-9700x"
+CARD_META = {"env.json", "goldens.json", "platform.json"}
 RUNS = sorted([p for d in ("heldout", "current", "current/heldout") for p in (EV / d).glob("*.json")]
-              + [p for d in (WAVEFIVE, f"{WAVEFIVE}/heldout") for p in (EV / d).glob("*.json")
-                 if p.name not in WAVEFIVE_META])
+              + [p for d in (CARD_DIR, f"{CARD_DIR}/heldout") for p in (EV / d).glob("*.json")
+                 if p.name not in CARD_META])
 
 
 @pytest.mark.parametrize("path", RUNS, ids=lambda p: str(p.relative_to(EV)))
@@ -54,7 +54,7 @@ def test_runs_fail_only_where_recorded(path):
     assert failures(G["gates"][profile], kind, json.loads(path.read_text())) == known
 
 
-@pytest.mark.parametrize("path", sorted(p for d in ("current", WAVEFIVE) for p in (EV / d / "negative").glob("*.json")),
+@pytest.mark.parametrize("path", sorted(p for d in ("current", CARD_DIR) for p in (EV / d / "negative").glob("*.json")),
                          ids=lambda p: str(p.relative_to(EV)))
 def test_current_negative_controls_fail(path):
     kind, profile = path.name.split(".")[:2]
@@ -81,14 +81,14 @@ def test_e2e_sources_meet_their_gates(key):
                     if f.startswith(key + " ")], (profile, src)
 
 
-@pytest.mark.parametrize("folder", ["current", WAVEFIVE])
+@pytest.mark.parametrize("folder", ["current", CARD_DIR])
 @pytest.mark.parametrize("profile", ["accurate", "fast"])
 @pytest.mark.parametrize("split", ["gate", "heldout"])
 def test_e2e_current_graph_misses_only_the_recorded(folder, split, profile):
     from tt_cosmos_dreams.gates import e2e_verdict
 
     path = EV / folder / ("heldout" if split == "heldout" else "") / f"rollout.{profile}.json"
-    if folder == WAVEFIVE:
+    if folder == CARD_DIR:
         assert path.exists(), f"{path.relative_to(ROOT)} missing"
     assert e2e_verdict(split, profile, earlier_run(path))[0] == []
 
