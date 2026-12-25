@@ -6,6 +6,8 @@ All notable changes to cosmos-h-dreams-p150 are listed here. The format follows
 
 ## [Unreleased]
 
+- Docs wording only: the machine the numbers were measured on is now called "the test PC". No code, number or link changed.
+
 ## [0.2.5] - 2026-12-25
 
 ### Fixed
@@ -16,7 +18,7 @@ All notable changes to cosmos-h-dreams-p150 are listed here. The format follows
 
 ### Changed
 
-- CI installs `torch==2.11.0` and `torchvision==0.26.0` (CPU wheels), the versions of the WAVEFIVE reference
+- CI installs `torch==2.11.0` and `torchvision==0.26.0` (CPU wheels), the versions of the test PC's reference
   environment and tt-metal `18b718f8`, instead of the newest wheels.
 
 ### Fixed
@@ -36,7 +38,7 @@ All notable changes to cosmos-h-dreams-p150 are listed here. The format follows
 
 ### Changed
 
-- `tt-model.yaml` pins `torch==2.11.0` (CPU wheel) in `runtime.packages` and checks it in `verify`, as the WAVEFIVE
+- `tt-model.yaml` pins `torch==2.11.0` (CPU wheel) in `runtime.packages` and checks it in `verify`, as the test PC's
   reference environment and tt-metal `18b718f8` do.
 
 ### Fixed
@@ -66,9 +68,9 @@ All notable changes to cosmos-h-dreams-p150 are listed here. The format follows
 ### Added
 
 - `packaging/ci/suite.yaml`: the device suite, the device-test failures the card lists, and the card speed rows, for
-  `tt-med ci-device` and `tt-med bench`. `packaging/ci/bench_baseline.json`: those speed rows from the WAVEFIVE
+  `tt-med ci-device` and `tt-med bench`. `packaging/ci/bench_baseline.json`: those speed rows from the test PC
   evidence, the baseline for the 15% regression check.
-- Accuracy check v2 results from the WAVEFIVE p150a: every row with its numbers in
+- Accuracy check v2 results from the test PC's p150a: every row with its numbers in
   [docs/ACCURACY.md](docs/ACCURACY.md), the evidence in `packaging/evidence/p150/wavefive-r7-9700x/cleanroom-v2/` and
   the reference manifest `eval/v2/reference_manifest.v2.json`.
 
@@ -85,5 +87,5 @@ All notable changes to cosmos-h-dreams-p150 are listed here. The format follows
 - TTNN port of Cosmos-H-Dreams (`nvidia/Cosmos-H-Dreams`) for one Tenstorrent p150a: the 28-block DiT, its attention cache, and the lighttae and Wan2.1 VAE decoders, with `fast` and `accurate` profiles.
 - fp32 CPU reference backend (`cpu_fp32`).
 - FastAPI server (`POST /reset`, `POST /step`, `GET /health`, `GET /info`), Python API (`PYTHON.md`) and serving notes (`SERVING.md`).
-- Speed evidence from the WAVEFIVE test PC, 2026-12-11, in `packaging/evidence/p150/wavefive-r7-9700x/` and `docs/PERFORMANCE.md`.
+- Speed evidence from the test PC, 2026-12-11, in `packaging/evidence/p150/wavefive-r7-9700x/` and `docs/PERFORMANCE.md`.
 - Validation method in `docs/VALIDATION.md`; accuracy validation results are not published yet.

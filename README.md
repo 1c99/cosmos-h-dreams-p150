@@ -28,7 +28,7 @@ NVIDIA's Cosmos-H-Dreams action-conditioned surgical world model running on one 
 
 Source: [`speed/bench_accurate_lighttae.json`](packaging/evidence/p150/wavefive-r7-9700x/speed/bench_accurate_lighttae.json), [`speed/bench_accurate_wan.json`](packaging/evidence/p150/wavefive-r7-9700x/speed/bench_accurate_wan.json), [`speed/bench_fast_lighttae.json`](packaging/evidence/p150/wavefive-r7-9700x/speed/bench_fast_lighttae.json), [`speed/bench_fast_wan.json`](packaging/evidence/p150/wavefive-r7-9700x/speed/bench_fast_wan.json) in [`packaging/evidence/p150/wavefive-r7-9700x/`](https://github.com/1c99/cosmos-h-dreams-p150/tree/main/packaging/evidence/p150/wavefive-r7-9700x/).
 
-Measured on one p150a in the WAVEFIVE test PC (AMD Ryzen 7 9700X, 64 GB DDR5, PCIe Gen5 x16, Ubuntu 24.04.5, tt-metal v0.81.0-rc1 `18b718f8`), batch 1 unless stated. Status: **Runs on p150a** (it runs; accuracy is in [Accuracy](#accuracy)).
+Measured on one p150a in the test PC (AMD Ryzen 7 9700X, 64 GB DDR5, PCIe Gen5 x16, Ubuntu 24.04.5, tt-metal v0.81.0-rc1 `18b718f8`), batch 1 unless stated. Status: **Runs on p150a** (it runs; accuracy is in [Accuracy](#accuracy)).
 
 Every speed row and how it was measured: [docs/PERFORMANCE.md](docs/PERFORMANCE.md).
 
@@ -76,7 +76,7 @@ The p150a computes in lower precision than an fp32 CPU, so its answer differs a 
 | `accurate` | 6 | 6 | 0 | 0 | 0 | 0 |
 | `fast` | 6 | 6 | 0 | 0 | 0 | 0 |
 
-Port verdict: **PASS** (no row failed, and at least one passed). Scored on 2026-12-17 on the WAVEFIVE p150a, code at `81b9272`.
+Port verdict: **PASS** (no row failed, and at least one passed). Scored on 2026-12-17 on the test PC's p150a, code at `81b9272`.
 
 The speed numbers above come from separate runs, not from this check. Commit hashes on this page (for example `81b9272`) are from the development history, which is not public, so they cannot be looked up in this repository. `results.json` records the commit of the run, and `build_info.json` records the sha256 of the `code/` folder this release ships.
 

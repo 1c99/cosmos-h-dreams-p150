@@ -53,7 +53,7 @@ source:
 runtime:
   app: "tt_cosmos_dreams.server.app:app"
   mesh_shape_env: TT_MESH_SHAPE
-  # torch==2.11.0 (CPU wheel) is the WAVEFIVE reference environment and tt-metal 18b718f8's own pin. tt-model reads
+  # torch==2.11.0 (CPU wheel) is the test PC's reference environment and tt-metal 18b718f8's own pin. tt-model reads
   # that pin only from a local tt-metal tree; source.tt_metal here is a git ref, so it is pinned explicitly.
   packages:
     - "torch==2.11.0"
@@ -149,11 +149,11 @@ card:
     `tt_cosmos_dreams.api.CosmosHDreams.from_pretrained(backend="tt")` gives `reset(frame)` and `step(actions)`
     (`PYTHON.md`).
   performance: |
-    Accuracy check v2 on the WAVEFIVE p150a, scored 2026-12-17: port verdict PASS; `accurate` 6 PASS; `fast` 6 PASS. It measures agreement with the same model in fp32 on a CPU, not clinical accuracy. Every row with its numbers: https://github.com/1c99/cosmos-h-dreams-p150/blob/main/docs/ACCURACY.md
+    Accuracy check v2 on the test PC's p150a, scored 2026-12-17: port verdict PASS; `accurate` 6 PASS; `fast` 6 PASS. It measures agreement with the same model in fp32 on a CPU, not clinical accuracy. Every row with its numbers: https://github.com/1c99/cosmos-h-dreams-p150/blob/main/docs/ACCURACY.md
 
     ### Speed on a p150
 
-    Measured on one p150a in the WAVEFIVE test PC (AMD Ryzen 7 9700X, 64 GB DDR5, PCIe Gen5 x16, Ubuntu 24.04.5, tt-metal v0.81.0-rc1 `18b718f8`), batch 1 unless stated. Each number is read from the evidence at https://github.com/1c99/cosmos-h-dreams-p150/tree/main/packaging/evidence/p150/wavefive-r7-9700x, and https://github.com/1c99/cosmos-h-dreams-p150/blob/main/docs/PERFORMANCE.md has every speed row and how it was measured.
+    Measured on one p150a in the test PC (AMD Ryzen 7 9700X, 64 GB DDR5, PCIe Gen5 x16, Ubuntu 24.04.5, tt-metal v0.81.0-rc1 `18b718f8`), batch 1 unless stated. Each number is read from the evidence at https://github.com/1c99/cosmos-h-dreams-p150/tree/main/packaging/evidence/p150/wavefive-r7-9700x, and https://github.com/1c99/cosmos-h-dreams-p150/blob/main/docs/PERFORMANCE.md has every speed row and how it was measured.
 
     - DiT, one rollout step: 4 denoising forwards and 1 cache-writing forward (p50, N=12): 1.30 seconds (`fast`), 1.36 seconds (`accurate`)
     - Python `CosmosHDreams.step`, lighttae, 12 frames (p50, N=12): 1.45 seconds (`fast`), 1.51 seconds (`accurate`)
