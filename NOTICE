@@ -37,3 +37,50 @@ Data
   dabb62f95c1b453d7a257a86ae222e9946a9b5e1, Apache-2.0 (NVIDIA, per that repository's REUSE.toml); the frame is
   resized to 512 x 288 as the upstream example does. Details: code/tt_cosmos_dreams/samples/README.md. The
   repository holds no patient data beyond this public example frame of a robot on a tabletop task.
+
+Adapted code and upstream NOTICE files (Apache-2.0 section 4(d))
+
+Files here that are adapted from another project, each with the original's own copyright line:
+
+  code/tt_cosmos_dreams/_vendor/tt_med_common/vit.py: from tt-metal models/experimental/depth_anything_v2/tt/model_def.py: "SPDX-FileCopyrightText: © 2025 Tenstorrent AI ULC"
+  code/tt_cosmos_dreams/reference/dit.py: from NVIDIA Cosmos-H-Dreams cosmosHDreams/cosmosHDreams/transformer/impl/network.py: "SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved."; NVIDIA Cosmos-H-Dreams cosmosHDreams/cosmosHDreams/transformer/impl/modules.py: "SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved."; NVIDIA Cosmos-H-Dreams cosmosHDreams/cosmosHDreams/transformer/impl/rope.py: "SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved."
+  code/tt_cosmos_dreams/tt/dit.py: from NVIDIA Cosmos-H-Dreams cosmosHDreams/cosmosHDreams/transformer/impl/network.py: "SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved."; NVIDIA Cosmos-H-Dreams cosmosHDreams/cosmosHDreams/transformer/impl/modules.py: "SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved."; NVIDIA Cosmos-H-Dreams cosmosHDreams/cosmosHDreams/transformer/impl/rope.py: "SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved."
+  code/tt_cosmos_dreams/reference/rollout.py: from NVIDIA Cosmos-H-Dreams flashdreams/flashdreams/infra/diffusion/model/base.py: "SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved."; NVIDIA Cosmos-H-Dreams cosmosHDreams/cosmosHDreams/transformer/__init__.py: "SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved."
+  code/tt_cosmos_dreams/reference/taehv.py: from NVIDIA Cosmos-H-Dreams flashdreams/flashdreams/recipes/taehv/impl.py: "SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved."
+  code/tt_cosmos_dreams/tt/taehv.py: from NVIDIA Cosmos-H-Dreams flashdreams/flashdreams/recipes/taehv/impl.py: "SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved."
+  code/tt_cosmos_dreams/tt/vae_decoder.py: from tt-metal models/tt_dit/models/vae/vae_wan2_1.py: "SPDX-FileCopyrightText: © 2025 Tenstorrent USA, Inc."
+
+tt-metal's NOTICE (18b718f8):
+
+  Copyright 2026 Tenstorrent USA, Inc.
+
+  Licensed under the Apache License, Version 2.0 (the "License");
+  you may not use this file except in compliance with the License.
+  You may obtain a copy of the License at
+
+      http://www.apache.org/licenses/LICENSE-2.0
+
+  Unless required by applicable law or agreed to in writing, software
+  distributed under the License is distributed on an "AS IS" BASIS,
+  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+  See the License for the specific language governing permissions and
+  limitations under the License.
+
+The rest of tt-metal's NOTICE covers LLVM-derived files and third-party build dependencies that this repository does not include.
+
+NVIDIA Cosmos-H-Dreams' NOTICE (commit dabb62f9), the lines that pertain:
+
+  NVIDIA Cosmos-H-Dreams
+  Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+
+  This product is licensed under the Apache License, Version 2.0;
+  the full license text is reproduced in LICENSE at the repository root
+  and in LICENSES/Apache-2.0.txt.
+
+  One subtree physically vendored into this repository carries the same
+  Apache-2.0 license as the rest of the project:
+
+    - flashdreams/
+          Apache-2.0  (see LICENSES/Apache-2.0.txt)
+          Vendored and extended from NVIDIA FlashDreams
+          (https://github.com/NVIDIA/flashdreams).
