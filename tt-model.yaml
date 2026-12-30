@@ -161,7 +161,8 @@ card:
     - Python `CosmosHDreams.step`, Wan2.1 VAE, 12 frames (p50, N=12): 1.85 seconds (`fast`), 1.91 seconds (`accurate`)
     - Frames per second, Wan2.1 VAE (12 warm steps): 6.5 frames/s (`fast`), 6.3 frames/s (`accurate`)
   limitations: |
-    - Research use only. Not a medical device. Not for a real robot or any hazardous use.
+    - Research use only. Not a medical device, not for diagnosis, and not for any clinical decision.
+    - Not for a real robot or any hazardous use.
     - Generated frames are not real surgical video: the model follows the actions plausibly, not physically.
     - One start-frame resolution (512 x 288) and one robot setup, the JHU tabletop dVRK the checkpoint was trained for.
     - Not traced: every step is dispatched op by op, so the speed above includes host dispatch time.

@@ -1,7 +1,10 @@
 # Performance
 
-Every number below was measured on 2026-12-11 on the platform below, with the graph of `3e53d1e`, and is read
-from the JSON files in [`packaging/evidence/p150/wavefive-r7-9700x/`](../packaging/evidence/p150/wavefive-r7-9700x/).
+Every number below was measured on 2026-12-11 on the platform below, with the graph of `3e53d1e`. The speed rows are
+read from the JSON files in [`packaging/evidence/p150/wavefive-r7-9700x/speed/`](../packaging/evidence/p150/wavefive-r7-9700x/speed/),
+and the served smoke test rows from the JSON files in
+[`served/` of the v0.1.0 tag](https://github.com/1c99/cosmos-h-dreams-p150/tree/v0.1.0/packaging/evidence/p150/wavefive-r7-9700x/served)
+(releases from v0.2.0 do not ship them).
 
 One p150a in the test PC: AMD Ryzen 7 9700X, ASRock B850M, 64 GB DDR5, p150a at PCIe Gen5 x16, Ubuntu 24.04.5, tt-metal v0.81.0-rc1 `18b718f8`, fast dispatch with worker dispatch cores, 11 x 10 compute grid, 1 command queue.
 
@@ -27,14 +30,14 @@ Parts of a warm step (p50 s, N = 12; the JSON records p50 only for the parts):
 | DiT: 4 denoising forwards, 1 cache-writing forward, sampler, host conditioning | Wan2.1 VAE runs | 1.296 | 1.359 |
 | Wan2.1 VAE decode on the device, readback, uint8 frames | Wan2.1 VAE runs | 0.551 | 0.554 |
 
-Served smoke tests (one request each, `served/`):
+Served smoke tests (one request each):
 
 | run | `/reset` ms | first `/step` ms (9 frames) | PNG encode ms |
 | --- | ---: | ---: | ---: |
 | `accurate`, lighttae | 1568 | 1419 | 208 |
 | `fast`, wan | 1563 | 1457 | 249 |
 
-Sources: `speed/bench_{fast,accurate}_{lighttae,wan}.json`, `served/smoke.tt.*.json`.
+Sources: `speed/bench_{fast,accurate}_{lighttae,wan}.json`; `served/smoke.tt.*.json` in the v0.1.0 tag.
 
 ## Reading the table
 

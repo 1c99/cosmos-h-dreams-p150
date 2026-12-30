@@ -1,7 +1,7 @@
 # Sample
 
-> **Release v0.2.** The `*.reference.json` files described here are not in this release. Accuracy check v2
-> results are in `docs/ACCURACY.md`.
+> **Release v0.2.** `episode_001866.reference.json` ships with the sample inputs only: the fp32 output frames
+> described below are not in this release. Accuracy check v2 results are in `docs/ACCURACY.md`.
 
 
 | file | source | licence |

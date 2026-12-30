@@ -24,7 +24,7 @@ Every reference was recomputed from scratch on the test PC, which is why the evi
 - Splits: `sample` is the input that ships with the port. `gate` and `heldout` are two fixed sets of cases chosen before the run. The names come from the earlier v1 check, where `gate` cases set the thresholds and `heldout` cases tested them; here both are judged by the same rule. `heldout` means kept out of that choice, not necessarily out of the model's training data.
 - Metrics by type: similarity: `clean_latent_pcc`; psnr_db: `wan_psnr_db`, `lighttae_psnr_db`. Each name says what is compared with fp32 (`cosine`, `pcc`: similarity, 1 is identical; `dice`, `agreement`: overlap, 1 is identical; `err`, `delta`, `nrmse`, `mm`, `deg`: an error, 0 is identical).
 - For PSNR rows (`psnr_db`) the distance is 10^(-PSNR/10), the mean squared error over the peak value squared, so a higher PSNR is a smaller distance. Its floor, 1e-05, is 50 dB.
-- Commit hashes on this page (for example `81b9272`) are from the development history, which is not public, so they cannot be looked up in this repository. `results.json` records the commit of the run, and `build_info.json` records the sha256 of the `code/` folder this release ships.
+- Commit hashes on this page (for example `81b9272`) are from the development history, which is not public, so they cannot be looked up in this repository. `results.json` records the commit of the run, and `build_info.json` records the sha256 of the packaged `code/` folder (this repository's `code/` plus the tt-metal files listed in `tt-model.yaml`).
 
 ## `accurate` profile
 
@@ -63,7 +63,13 @@ The reference tensors themselves are not shipped; the manifest records the sha25
 
 ## Reproduce
 
-The run needs this port installed in the tt-metal Python environment and a p150a. The CPU settings below are the pre-registered ones; `results.json` records them under `host.env`. The references ran with torch `2.11.0+cpu`.
+The three steps need different setups, and run in this order in one checkout. The CPU settings below are the pre-registered ones; `results.json` records them under `host.env`.
+
+- `refs` runs the official code on the CPU, not on a card. It needs [isaac-for-healthcare/Cosmos-H-Dreams](https://github.com/isaac-for-healthcare/Cosmos-H-Dreams/tree/dabb62f95c1b453d7a257a86ae222e9946a9b5e1) at `dabb62f9` with its `flashdreams/` and `cosmosHDreams/` folders on `PYTHONPATH` (and this repository's `code/`), `mediapy`, `safetensors`, and torch `2.11.0+cpu` on an x86 host with AVX2. It stops if the CPU settings below, the AVX2 capability, the 8 torch threads or the torch version differ.
+- `device` needs this port installed in the tt-metal Python environment, a p150a and the inputs that `refs` saves.
+- `refs` and `device` read the weights from `$COSMOS_DREAMS_DATA/ckpt/nvidia--Cosmos-H-Dreams/checkpoints/` and `$COSMOS_DREAMS_DATA/ckpt/lightx2v--Autoencoders/` (`COSMOS_DREAMS_DATA` defaults to `~/data/cosmos-h-dreams-p150`); `refs` also reads the upstream repository from `$COSMOS_DREAMS_DATA/upstream`.
+- `score` reads the outputs of the two other steps from `eval/cache/v2/`. Without the references every row is INCONCLUSIVE; with references but no device outputs every row is FAIL.
+- `refs` rewrites the reference manifest, and `device` and `score` rewrite `results.json`; git keeps the committed copies. `refs` stops if a tracked file has uncommitted changes, so restore or commit what an earlier run rewrote.
 
 ```bash
 export ATEN_CPU_CAPABILITY=avx2 MKL_CBWR=AVX2,STRICT ONEDNN_MAX_CPU_ISA=AVX2 OMP_NUM_THREADS=8 MKL_NUM_THREADS=8
@@ -72,4 +78,4 @@ python code/scripts/cleanroom_v2.py device   # every profile on the p150a, then 
 python code/scripts/cleanroom_v2.py score    # the verdicts again, from the saved outputs
 ```
 
-The inputs of each split are listed, with their sha256, under `inputs` in the reference manifest. The reference tensors are not shipped: compare the ones you recompute with the sha256 values in the manifest.
+The inputs of each split are listed, with their sha256, under `inputs` in the reference manifest. The reference tensors are not shipped: compare your values with the committed ones (`git diff`).

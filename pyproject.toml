@@ -4,14 +4,14 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "tt-cosmos-dreams"
-version = "0.2.6"
+version = "0.2.7"
 description = "NVIDIA Cosmos-H-Dreams (2B action-conditioned surgical world model) on a Tenstorrent Blackhole p150, with an fp32 CPU reference"
 license = { text = "Apache-2.0" }
 requires-python = ">=3.10"
-dependencies = ["torch>=2.4", "numpy>=1.24.4,<2", "pillow", "huggingface_hub"]
+dependencies = ["torch>=2.4", "numpy>=1.24.4,<2", "pillow", "huggingface_hub", "diffusers==0.38.0"]
 
 [project.optional-dependencies]
-server = ["fastapi", "uvicorn", "pydantic>=2"]
+server = ["fastapi", "uvicorn", "pydantic>=2", "httpx"]
 test = ["pytest", "httpx"]
 
 [tool.setuptools.packages.find]

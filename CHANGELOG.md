@@ -6,6 +6,30 @@ All notable changes to cosmos-h-dreams-p150 are listed here. The format follows
 
 ## [Unreleased]
 
+## [0.2.7] - 2026-12-31
+
+### Fixed
+
+- `pyproject.toml` declares `diffusers==0.38.0`, and the `server` extra declares `httpx`. Checked on 2026-12-31 on Linux
+  with Python 3.12, in clean venvs with the CPU wheels of torch and torchvision installed first and then
+  `uv pip install --python <venv python> -e '.[server]'`: before this change `tt_cosmos_dreams.server.client` failed with
+  `No module named 'httpx'` and `diffusers` was not installed; with it both import, and so does diffusers'
+  `AutoencoderKLWan`. With `diffusers` 0.38.0, `huggingface_hub` resolved to 1.33.0 (2.9.0 without it). The model card's
+  image package list already had both.
+- `docs/PERFORMANCE.md`: the served smoke test files are only in the v0.1.0 tag; it now links them there.
+- `docs/ACCURACY.md` says what each reproduce step needs. README and `docs/ACCURACY.md`: `build_info.json`'s
+  `code_sha256` is the hash of the packaged `code/` folder (with the tt-metal files listed in `tt-model.yaml`).
+- `SERVING.md`: the host smoke test ends with a `KeyError` in this release, and so `container_smoke.sh` cannot pass.
+  `docs/VALIDATION.md`: `profile_summary.py` does not run.
+- `SERVING.md`, `PYTHON.md`, `code/PYTHON.md` and `code/tt_cosmos_dreams/samples/README.md` said the sample's
+  `.reference.json` is not in the release. It is, without the fp32 output frames.
+
+### Changed
+
+- Model card Limitations: the research-use sentence about medical use, then "Not for a real robot or any hazardous use."
+- `__version__` is 0.2.7, equal to the release tag. Under `code/`, this release changes only
+  `tt_cosmos_dreams/__init__.py`, `PYTHON.md` and `tt_cosmos_dreams/samples/README.md`.
+
 ## [0.2.6] - 2026-12-31
 
 ### Changed
