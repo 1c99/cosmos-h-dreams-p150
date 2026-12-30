@@ -1,4 +1,4 @@
-**Research use only. Not a medical device. Not for diagnosis or treatment.**
+**Research use only. Not a medical device. Not for a real robot or any hazardous use.**
 
 # Cosmos-H-Dreams on Tenstorrent p150a
 
@@ -84,7 +84,7 @@ Every row with its numbers: [docs/ACCURACY.md](docs/ACCURACY.md). Evidence: [`cl
 
 ## Limitations
 
-- Research use only. Generated frames are not real surgical video: the model follows the actions plausibly, not physically.
+- Research use only. Not a medical device. Not for a real robot or any hazardous use. Not for patient care. Generated frames are not real surgical video: the model follows the actions plausibly, not physically.
 - One start-frame resolution (512 x 288) and one robot setup, the JHU tabletop dVRK the checkpoint was trained for.
 - Not traced: every step is dispatched op by op, so the speed above includes host dispatch time.
 - Agreement with fp32 was measured on two 3-step rollouts from one start frame. Error growth beyond step 2 was not measured.

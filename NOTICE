@@ -4,8 +4,8 @@ Copyright 2026 1c99
 The port and serving code in this repository is licensed under the Apache License, Version 2.0 (see LICENSE).
 It is unofficial and is not affiliated with or endorsed by Tenstorrent, NVIDIA or Hugging Face.
 
-Research use only. Not a medical device. Not for diagnosis or treatment. Generated frames are not real surgical
-video.
+Research use only. Not a medical device. Not for a real robot or any hazardous use. Not for patient care.
+Generated frames are not real surgical video.
 
 Built on NVIDIA Cosmos
 
